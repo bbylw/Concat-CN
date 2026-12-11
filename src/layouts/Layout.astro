@@ -20,6 +20,8 @@ const ogImage = image ? (Astro.site ? new URL(image, Astro.site).href : image) :
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0d10" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     {ogImage && <meta property="og:image" content={ogImage} />}

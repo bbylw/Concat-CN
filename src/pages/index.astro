@@ -71,19 +71,31 @@ const eqHeights = [
   0.42, 0.78, 0.55, 0.96, 0.64, 0.88, 0.38, 0.92, 0.58, 0.84, 0.46, 0.98, 0.62, 0.86,
   0.44, 0.90, 0.52, 0.82, 0.40, 0.94, 0.66, 0.76, 0.48, 0.88, 0.54, 0.80, 0.46, 0.68,
 ];
+
+const copyCmdAttrs = {
+  command: '--copy',
+  commandfor: 'macos-quarantine-cmd',
+} as Record<string, string>;
 ---
 
 <Layout title="Concat — 免费开源跨平台视频编辑器">
+  <a
+    href="#main-content"
+    class="visually-hidden fixed top-3 left-3 z-[60] rounded-lg bg-[#a78bfa] px-4 py-2 text-sm font-semibold text-[#0d0d10] shadow-lg"
+  >
+    跳到主要内容
+  </a>
+
   <!-- Studio Header -->
   <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0d0d10]/85 backdrop-blur-xl">
     <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <a href="/" class="flex items-center gap-2.5">
-        <img src="/images/mark-dark.png" alt="Concat 标志" class="size-7 rounded-lg ring-1 ring-white/10" />
+        <img src="/images/mark-dark.png" alt="Concat 标志" width="28" height="28" class="size-7 rounded-lg ring-1 ring-white/10" />
         <span class="text-base font-semibold tracking-tight text-white">Concat</span>
         <span class="hidden rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[11px] text-[#9b9ba8] sm:inline">v0.2.14</span>
       </a>
 
-      <nav class="hidden items-center gap-6 text-sm text-[#9b9ba8] lg:flex" aria-label="主导航">
+      <nav class="hidden items-center gap-6 text-sm text-[#9b9ba8] lg:flex" aria-label="主站">
         <a href="#studio" class="transition-colors hover:text-white">剪辑台</a>
         <a href="#features" class="transition-colors hover:text-white">功能</a>
         <a href="#compare" class="transition-colors hover:text-white">对比</a>
@@ -98,7 +110,7 @@ const eqHeights = [
           type="button"
           aria-label="打开菜单"
           aria-expanded="false"
-          aria-controls="tl-mobile-nav"
+          aria-controls="tl-mobile-drawer"
           class="flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200 transition hover:bg-white/[0.08] lg:hidden"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -132,728 +144,777 @@ const eqHeights = [
         </a>
       </div>
     </div>
-
-    <!-- Mobile drawer anchored directly below sticky header -->
-    <nav id="tl-mobile-nav" hidden class="border-t border-white/[0.08] bg-[#111116]/95 backdrop-blur-xl lg:hidden" aria-label="移动端导航">
-      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-1 px-4 py-3 text-sm sm:px-6">
-        <a href="#studio" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">剪辑台</a>
-        <a href="#features" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">功能</a>
-        <a href="#compare" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">对比</a>
-        <a href="#download" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">下载</a>
-        <a href="/docs" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">文档</a>
-        <a href="#faq" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">常见问题</a>
-        <a href="https://github.com/jub0t/Concat" target="_blank" rel="noreferrer" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">GitHub</a>
-        <a href="https://discord.gg/DVuPfpXfqP" target="_blank" rel="noreferrer" class="rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/[0.06]">Discord</a>
-      </div>
-    </nav>
   </header>
 
-  <!-- Hero: Precision Cinema Stage -->
-  <section class="relative overflow-hidden border-b border-white/[0.06]">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_-8%,rgba(167,139,250,0.16),transparent_70%)]"></div>
-    <div class="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]"></div>
-
-    <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
-        <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-[#15151a] px-3.5 py-1 text-xs text-zinc-300">
-          <span class="size-1.5 rounded-full bg-[#49c57b]"></span>
-          <span>开源 · 100% 本地离线 · macOS / Windows / Linux / Android</span>
-        </div>
-
-        <h1 class="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-          专业级视频剪辑，<br />
-          彻底免费，完全本地。
-        </h1>
-
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#9b9ba8] sm:text-lg">
-          自动字幕、人声分离、声音克隆、背景移除、关键帧曲线、100+ 特效、多轨时间线与 4K 60 导出——全部在你自己的设备上完成。无水印，无账号，无订阅，不上传一帧素材。
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#download"
-            class="inline-flex items-center gap-2 rounded-xl bg-[#a78bfa] px-6 py-3 text-sm font-semibold text-[#0d0d10] shadow-lg shadow-[#a78bfa]/15 transition hover:bg-[#b79dff]"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            免费下载 v0.2.14
-          </a>
-          <a
-            href="/docs"
-            class="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#15151a] px-6 py-3 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-[#1d1d25]"
-          >
-            阅读文档
-          </a>
-          <a
-            href="https://github.com/jub0t/Concat/releases"
-            target="_blank"
-            rel="noreferrer"
-            class="px-3 py-2 text-sm font-medium text-[#9b9ba8] underline-offset-4 transition hover:text-white hover:underline"
-          >
-            GitHub Releases
-          </a>
-        </div>
-      </div>
-
-      <!-- Native Studio Showcase Frame -->
-      <div class="relative mx-auto mt-12 max-w-6xl">
-        <div class="pointer-events-none absolute -inset-x-10 -top-6 h-40 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(167,139,250,0.14),transparent)] blur-2xl"></div>
-        <figure class="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#15151a] p-1.5 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.85)]">
-          <div class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#a78bfa]/45 to-transparent"></div>
-          <img
-            src="/images/editor.png"
-            alt="Concat 桌面编辑器界面：预览监视器、多轨时间线与文字属性检查器"
-            class="block w-full rounded-xl"
-            loading="eager"
-          />
-          <figcaption class="sr-only">Concat 桌面编辑器界面截图</figcaption>
-          <div class="mt-1.5 grid grid-cols-2 gap-2 rounded-xl border border-white/[0.06] bg-[#101014] px-4 py-2.5 text-xs text-[#9b9ba8] sm:grid-cols-4">
-            <div class="flex items-center gap-2">
-              <span class="size-1.5 rounded-full bg-[#3b7dd8]"></span>
-              <span class="font-mono tabular-nums text-zinc-300">3840 × 2160 · 60 fps</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="size-1.5 rounded-full bg-[#a78bfa]"></span>
-              <span class="font-mono text-zinc-300">H.264 / HEVC / AV1 · 10-bit</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="size-1.5 rounded-full bg-[#49c57b]"></span>
-              <span>本地 AI 模型离线推理</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="size-1.5 rounded-full bg-[#c95b8a]"></span>
-              <span>AGPL-3.0 开源 · 27 种语言</span>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Signature Interactive NLE Workbench -->
-  <section id="studio" class="mx-auto w-full min-w-0 max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">交互式剪辑台体验</h2>
-        <p class="mt-2 max-w-2xl text-sm text-[#9b9ba8]">
-          在浏览器里直接感受 Concat 的工作区：播放、点击或拖拽时间轴、开关轨道可见性，右侧检查器与上方监视器实时联动。
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" data-tl-mode="all" class="tl-chip rounded-lg border border-[#a78bfa]/40 bg-[#a78bfa]/15 px-3 py-1.5 text-xs font-medium text-[#ede9fe]">全部轨道</button>
-        <button type="button" data-tl-mode="caption" class="tl-chip rounded-lg border border-white/10 bg-[#15151a] px-3 py-1.5 text-xs text-[#9b9ba8] hover:text-white">字幕</button>
-        <button type="button" data-tl-mode="fx" class="tl-chip rounded-lg border border-white/10 bg-[#15151a] px-3 py-1.5 text-xs text-[#9b9ba8] hover:text-white">特效</button>
-        <button type="button" data-tl-mode="audio" class="tl-chip rounded-lg border border-white/10 bg-[#15151a] px-3 py-1.5 text-xs text-[#9b9ba8] hover:text-white">音频</button>
-      </div>
-    </div>
-
-    <div id="tl" data-playing="false" class="mt-7 overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141418] shadow-2xl">
-      <!-- Top Studio Transport Bar -->
-      <div class="flex flex-wrap items-center gap-3 border-b border-white/[0.08] bg-[#18181e] px-4 py-2.5">
-        <div class="flex items-center gap-1.5">
+  <!-- Native <dialog> Swipeable Mobile Navigation Drawer -->
+  <dialog class="studio-drawer lg:hidden" id="tl-mobile-drawer" aria-label="移动端菜单">
+    <div class="studio-drawer-scroller">
+      <nav class="studio-drawer-sheet" aria-label="移动端">
+        <div class="flex h-14 items-center justify-between border-b border-white/[0.08] px-4">
+          <span class="flex items-center gap-2 text-sm font-semibold text-white">
+            <img src="/images/mark-dark.png" alt="" width="24" height="24" class="size-6 rounded-md ring-1 ring-white/10" />
+            Concat
+          </span>
           <button
-            id="tl-play"
+            id="tl-drawer-close"
             type="button"
-            class="flex size-8 items-center justify-center rounded-lg bg-[#a78bfa] text-xs font-bold text-[#0d0d10] transition hover:bg-[#b79dff]"
-            aria-label="播放或暂停演示"
+            autofocus
+            aria-label="关闭菜单"
+            class="flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200 transition hover:bg-white/[0.08]"
           >
-            ▶
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
-          <button type="button" data-tl-jump="0" class="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-300 hover:bg-white/[0.08]">0s</button>
-          <button type="button" data-tl-jump="33.33" class="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-300 hover:bg-white/[0.08]">3s</button>
-          <button type="button" data-tl-jump="66.67" class="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-300 hover:bg-white/[0.08]">6s</button>
+        </div>
+        <div class="flex flex-col gap-1 p-3 text-sm">
+          <a href="#studio" class="rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-white/[0.06]">剪辑台</a>
+          <a href="#features" class="rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-white/[0.06]">功能</a>
+          <a href="#compare" class="rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-white/[0.06]">对比</a>
+          <a href="#download" class="rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-white/[0.06]">下载</a>
+          <a href="/docs" class="rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-white/[0.06]">文档</a>
+          <a href="#faq" class="rounded-lg px-3 py-2.5 text-zinc-200 hover:bg-white/[0.06]">常见问题</a>
+          <div class="my-2 border-t border-white/[0.08]"></div>
+          <a href="https://github.com/jub0t/Concat" target="_blank" rel="noreferrer" class="rounded-lg px-3 py-2.5 text-zinc-300 hover:bg-white/[0.06]">GitHub</a>
+          <a href="https://discord.gg/DVuPfpXfqP" target="_blank" rel="noreferrer" class="rounded-lg px-3 py-2.5 text-zinc-300 hover:bg-white/[0.06]">Discord</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content" tabindex="-1" class="flex-1">
+    <!-- Hero: Precision Cinema Stage -->
+    <section class="relative overflow-hidden border-b border-white/[0.06]">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_-8%,rgba(167,139,250,0.16),transparent_70%)]"></div>
+      <div class="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/[0.1] bg-[#15151a] px-3.5 py-1 text-xs text-zinc-300">
+            <span class="size-1.5 rounded-full bg-[#49c57b]"></span>
+            <span>开源 · 100% 本地离线 · macOS / Windows / Linux / Android</span>
+          </div>
+
+          <h1 class="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            专业级视频剪辑，<br />
+            彻底免费，完全本地。
+          </h1>
+
+          <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#9b9ba8] sm:text-lg">
+            自动字幕、人声分离、声音克隆、背景移除、关键帧曲线、100+ 特效、多轨时间线与 4K 60 导出——全部在你自己的设备上完成。无水印，无账号，无订阅，不上传一帧素材。
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#download"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#a78bfa] px-6 py-3 text-sm font-semibold text-[#0d0d10] shadow-lg shadow-[#a78bfa]/15 transition hover:bg-[#b79dff]"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              免费下载 v0.2.14
+            </a>
+            <a
+              href="/docs"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#15151a] px-6 py-3 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-[#1d1d25]"
+            >
+              阅读文档
+            </a>
+            <a
+              href="https://github.com/jub0t/Concat/releases"
+              target="_blank"
+              rel="noreferrer"
+              class="px-3 py-2 text-sm font-medium text-[#9b9ba8] underline-offset-4 transition hover:text-white hover:underline"
+            >
+              GitHub Releases
+            </a>
+          </div>
         </div>
 
-        <div id="tl-time" class="rounded-md border border-white/[0.07] bg-[#0d0d10] px-2.5 py-1 font-mono text-xs tabular-nums text-zinc-200">
-          00:00:01:02 / 00:00:09:00
+        <!-- Native Studio Showcase Frame -->
+        <div class="relative mx-auto mt-12 max-w-6xl">
+          <div class="pointer-events-none absolute -inset-x-10 -top-6 h-40 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(167,139,250,0.14),transparent)] blur-2xl"></div>
+          <figure class="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#15151a] p-1.5 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.85)]">
+            <div class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#a78bfa]/45 to-transparent"></div>
+            <picture>
+              <source srcset="/images/editor.webp" type="image/webp" />
+              <img
+                src="/images/editor.png"
+                alt="Concat 桌面编辑器界面：预览监视器、多轨时间线与文字属性检查器"
+                width="3200"
+                height="1780"
+                fetchpriority="high"
+                decoding="async"
+                class="block h-auto w-full rounded-xl"
+              />
+            </picture>
+            <figcaption class="sr-only">Concat 桌面编辑器界面截图</figcaption>
+            <div class="mt-1.5 grid grid-cols-2 gap-2 rounded-xl border border-white/[0.06] bg-[#101014] px-4 py-2.5 text-xs text-[#9b9ba8] sm:grid-cols-4">
+              <div class="flex items-center gap-2">
+                <span class="size-1.5 rounded-full bg-[#3b7dd8]"></span>
+                <span class="font-mono tabular-nums text-zinc-300">3840 × 2160 · 60 fps</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="size-1.5 rounded-full bg-[#a78bfa]"></span>
+                <span class="font-mono text-zinc-300">H.264 / HEVC / AV1 · 10-bit</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="size-1.5 rounded-full bg-[#49c57b]"></span>
+                <span>本地 AI 模型离线推理</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="size-1.5 rounded-full bg-[#c95b8a]"></span>
+                <span>AGPL-3.0 开源 · 27 种语言</span>
+              </div>
+            </div>
+          </figure>
         </div>
+      </div>
+    </section>
 
-        <span class="hidden text-xs text-[#7c7c8a] md:inline">点击或拖拽下方时间轴任意位置可即时跳转</span>
-
-        <div class="ml-auto flex items-center gap-2 text-xs text-[#9b9ba8]">
-          <span class="hidden rounded border border-white/[0.08] bg-[#0d0d10] px-2 py-0.5 font-mono text-[11px] sm:inline">Core · 30 fps</span>
+    <!-- Signature Interactive NLE Workbench -->
+    <section id="studio" class="mx-auto w-full min-w-0 max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">交互式剪辑台体验</h2>
+          <p class="mt-2 max-w-2xl text-sm text-[#9b9ba8]">
+            在浏览器里直接感受 Concat 的工作区：播放、点击或拖拽时间轴、开关轨道可见性，右侧检查器与上方监视器实时联动。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-tl-mode="all" class="tl-chip rounded-lg border border-[#a78bfa]/40 bg-[#a78bfa]/15 px-3 py-1.5 text-xs font-medium text-[#ede9fe]">全部轨道</button>
+          <button type="button" data-tl-mode="caption" class="tl-chip rounded-lg border border-white/10 bg-[#15151a] px-3 py-1.5 text-xs text-[#9b9ba8] hover:text-white">字幕</button>
+          <button type="button" data-tl-mode="fx" class="tl-chip rounded-lg border border-white/10 bg-[#15151a] px-3 py-1.5 text-xs text-[#9b9ba8] hover:text-white">特效</button>
+          <button type="button" data-tl-mode="audio" class="tl-chip rounded-lg border border-white/10 bg-[#15151a] px-3 py-1.5 text-xs text-[#9b9ba8] hover:text-white">音频</button>
         </div>
       </div>
 
-      <!-- Upper Split: Preview Monitor + Live Inspector -->
-      <div class="grid border-b border-white/[0.08] lg:grid-cols-12">
-        <!-- Left: Cinema Preview Monitor -->
-        <div class="relative flex flex-col justify-between bg-[#0b0b0e] p-4 sm:p-5 lg:col-span-8">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="rounded border border-white/10 bg-[#15151a]/90 px-2 py-0.5 font-mono text-zinc-300" id="tl-preview-badge">
-              片段 A.mp4 · 3840×2160
-            </span>
-            <span class="rounded border border-[#6c63df]/40 bg-[#6c63df]/15 px-2 py-0.5 font-mono text-[#c4b5fd]" id="tl-fx-badge">
-              fx: Vivid
-            </span>
-          </div>
-
-          <div
-            id="tl-monitor"
-            class="relative my-3 flex aspect-video max-h-[260px] w-full items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[radial-gradient(circle_at_30%_35%,rgba(59,125,216,0.22),transparent_55%),radial-gradient(circle_at_75%_70%,rgba(167,139,250,0.16),transparent_55%),#121217] transition-all duration-300"
-          >
-            <!-- Subtle viewfinder safe-area corners -->
-            <span class="pointer-events-none absolute top-3 left-3 size-3 border-t border-l border-white/20"></span>
-            <span class="pointer-events-none absolute top-3 right-3 size-3 border-t border-r border-white/20"></span>
-            <span class="pointer-events-none absolute bottom-3 left-3 size-3 border-b border-l border-white/20"></span>
-            <span class="pointer-events-none absolute right-3 bottom-3 size-3 border-r border-b border-white/20"></span>
-
-            <div class="px-6 text-center">
-              <p id="tl-scene-label" class="font-mono text-xs tracking-wider text-zinc-400">SCENE 01 · 4K 原始素材</p>
-              <p id="tl-scene-sub" class="mt-1.5 text-sm font-medium text-zinc-200 sm:text-base">多轨合成画面实时预览中</p>
-            </div>
-
-            <!-- Concat-style lavender-selected caption box -->
-            <div
-              id="tl-caption-box"
-              class="absolute bottom-5 left-1/2 -translate-x-1/2 border border-[#a78bfa] bg-black/75 px-3.5 py-1.5 text-center backdrop-blur-sm"
+      <div id="tl" data-playing="false" class="mt-7 overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141418] shadow-2xl">
+        <!-- Top Studio Transport Bar -->
+        <div class="flex flex-wrap items-center gap-3 border-b border-white/[0.08] bg-[#18181e] px-4 py-2.5">
+          <div class="flex items-center gap-1.5">
+            <button
+              id="tl-play"
+              type="button"
+              class="flex size-8 items-center justify-center rounded-lg bg-[#a78bfa] text-xs font-bold text-[#0d0d10] transition hover:bg-[#b79dff]"
+              aria-label="播放或暂停演示"
             >
-              <span class="pointer-events-none absolute -top-1 -left-1 size-1.5 bg-[#a78bfa]"></span>
-              <span class="pointer-events-none absolute -top-1 -right-1 size-1.5 bg-[#a78bfa]"></span>
-              <span class="pointer-events-none absolute -bottom-1 -left-1 size-1.5 bg-[#a78bfa]"></span>
-              <span class="pointer-events-none absolute -right-1 -bottom-1 size-1.5 bg-[#a78bfa]"></span>
-              <span id="tl-caption-text" class="whitespace-nowrap text-xs font-semibold text-white sm:text-sm">欢迎使用 Concat · 本地自动字幕</span>
-            </div>
+              ▶
+            </button>
+            <button type="button" data-tl-jump="0" class="min-h-6 min-w-6 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-300 hover:bg-white/[0.08]">0s</button>
+            <button type="button" data-tl-jump="33.33" class="min-h-6 min-w-6 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-300 hover:bg-white/[0.08]">3s</button>
+            <button type="button" data-tl-jump="66.67" class="min-h-6 min-w-6 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-300 hover:bg-white/[0.08]">6s</button>
           </div>
 
-          <p id="tl-status" class="text-xs text-[#9b9ba8]">
-            当前处于 V1 片段 A · 字幕轨同步输出，人声分离增强已启用。
+          <div id="tl-time" class="rounded-md border border-white/[0.07] bg-[#0d0d10] px-2.5 py-1 font-mono text-xs tabular-nums text-zinc-200">
+            00:00:01:02 / 00:00:09:00
+          </div>
+
+          <span class="hidden text-xs text-[#9696a4] md:inline">点击或拖拽下方时间轴任意位置可即时跳转</span>
+
+          <div class="ml-auto flex items-center gap-2 text-xs text-[#9b9ba8]">
+            <span class="hidden rounded border border-white/[0.08] bg-[#0d0d10] px-2 py-0.5 font-mono text-[11px] sm:inline">Core · 30 fps</span>
+          </div>
+        </div>
+
+        <!-- Upper Split: Preview Monitor + Live Inspector -->
+        <div class="grid border-b border-white/[0.08] lg:grid-cols-12">
+          <!-- Left: Cinema Preview Monitor -->
+          <div class="relative flex flex-col justify-between bg-[#0b0b0e] p-4 sm:p-5 lg:col-span-8">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="rounded border border-white/10 bg-[#15151a]/90 px-2 py-0.5 font-mono text-zinc-300" id="tl-preview-badge">
+                片段 A.mp4 · 3840×2160
+              </span>
+              <span class="rounded border border-[#6c63df]/40 bg-[#6c63df]/15 px-2 py-0.5 font-mono text-[#c4b5fd]" id="tl-fx-badge">
+                fx: Vivid
+              </span>
+            </div>
+
+            <div
+              id="tl-monitor"
+              class="relative my-3 flex aspect-video max-h-[260px] w-full items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[radial-gradient(circle_at_30%_35%,rgba(59,125,216,0.22),transparent_55%),radial-gradient(circle_at_75%_70%,rgba(167,139,250,0.16),transparent_55%),#121217] transition-all duration-300"
+            >
+              <span class="pointer-events-none absolute top-3 left-3 size-3 border-t border-l border-white/20"></span>
+              <span class="pointer-events-none absolute top-3 right-3 size-3 border-t border-r border-white/20"></span>
+              <span class="pointer-events-none absolute bottom-3 left-3 size-3 border-b border-l border-white/20"></span>
+              <span class="pointer-events-none absolute right-3 bottom-3 size-3 border-r border-b border-white/20"></span>
+
+              <div class="px-6 text-center">
+                <p id="tl-scene-label" class="font-mono text-xs tracking-wider text-zinc-400">SCENE 01 · 4K 原始素材</p>
+                <p id="tl-scene-sub" class="mt-1.5 text-sm font-medium text-zinc-200 sm:text-base">多轨合成画面实时预览中</p>
+              </div>
+
+              <div
+                id="tl-caption-box"
+                class="absolute bottom-5 left-1/2 -translate-x-1/2 border border-[#a78bfa] bg-black/75 px-3.5 py-1.5 text-center backdrop-blur-sm"
+              >
+                <span class="pointer-events-none absolute -top-1 -left-1 size-1.5 bg-[#a78bfa]"></span>
+                <span class="pointer-events-none absolute -top-1 -right-1 size-1.5 bg-[#a78bfa]"></span>
+                <span class="pointer-events-none absolute -bottom-1 -left-1 size-1.5 bg-[#a78bfa]"></span>
+                <span class="pointer-events-none absolute -right-1 -bottom-1 size-1.5 bg-[#a78bfa]"></span>
+                <span id="tl-caption-text" class="whitespace-nowrap text-xs font-semibold text-white sm:text-sm">欢迎使用 Concat · 本地自动字幕</span>
+              </div>
+            </div>
+
+            <p id="tl-status" class="text-xs text-[#9b9ba8]">
+              当前处于 V1 片段 A · 字幕轨同步输出，人声分离增强已启用。
+            </p>
+          </div>
+
+          <!-- Right: Live Inspector -->
+          <aside class="border-t border-white/[0.08] bg-[#18181e] p-4 sm:p-5 lg:col-span-4 lg:border-t-0 lg:border-l">
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
+              <span class="text-xs font-semibold text-white">属性检查器</span>
+              <span class="font-mono text-[11px] text-[#a78bfa]">Inspector</span>
+            </div>
+            <dl class="mt-3 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-[#9b9ba8]">当前片段</dt>
+                <dd id="tl-insp-clip" class="rounded bg-[#0d0d10] px-2 py-0.5 font-mono text-zinc-200">片段 A.mp4</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-[#9b9ba8]">时间码</dt>
+                <dd id="tl-insp-tc" class="font-mono tabular-nums text-zinc-200">00:00:01:02</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-[#9b9ba8]">播放速度</dt>
+                <dd id="tl-insp-speed" class="font-mono text-zinc-200">1.00×</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-[#9b9ba8]">特效滤镜</dt>
+                <dd id="tl-insp-fx" class="font-mono text-[#c4b5fd]">Vivid · 开启</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-[#9b9ba8]">字幕轨</dt>
+                <dd id="tl-insp-sub" class="font-mono text-[#f4a8c7]">显示中</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-[#9b9ba8]">人声处理</dt>
+                <dd id="tl-insp-audio" class="font-mono text-[#7ce0a3]">降噪 + 归一化</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- Lower Multi-Track Timeline -->
+        <div class="px-4 py-4">
+          <div class="overflow-x-auto pb-1">
+            <div class="min-w-[600px]">
+              <!-- Time Ruler -->
+              <div class="relative ml-[116px] h-5 font-mono text-[11px] tabular-nums text-[#9696a4]">
+                <span class="absolute left-0">00:00</span>
+                <span class="absolute left-[33.33%] -translate-x-1/2">00:03</span>
+                <span class="absolute left-[66.67%] -translate-x-1/2">00:06</span>
+                <span class="absolute right-0">00:09</span>
+              </div>
+
+              <!-- Keyboard-accessible Range Slider -->
+              <div class="py-0.5 pl-[116px]">
+                <label for="tl-range" class="sr-only">播放头时间位置</label>
+                <input
+                  id="tl-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="12"
+                  aria-valuetext="00:00:01:02"
+                  class="studio-range w-full"
+                />
+              </div>
+
+              <!-- Scrubbable Tracks Container -->
+              <div id="tl-scrub-area" class="relative mt-2 cursor-ew-resize touch-pan-y select-none space-y-2">
+                <!-- T1 Caption Track -->
+                <div data-kind="caption" data-track-id="caption" class="flex h-9 items-stretch gap-1.5 transition-opacity">
+                  <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
+                    <span class="font-medium text-zinc-300">T1 字幕</span>
+                    <button
+                      type="button"
+                      data-track-toggle="caption"
+                      aria-label="切换字幕轨可见性"
+                      aria-pressed="true"
+                      class="flex min-h-6 min-w-6 items-center justify-center rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="flex flex-1 gap-1">
+                    <span class="flex flex-1 items-center overflow-hidden truncate rounded-lg border border-white/10 bg-[#9f3564] px-3 text-xs font-medium text-white">欢迎使用 Concat · 本地自动字幕</span>
+                    <span class="flex flex-1 items-center overflow-hidden truncate rounded-lg border border-white/10 bg-[#8d2d58] px-3 text-xs font-medium text-white">人声已分离，清晰度增强</span>
+                  </div>
+                </div>
+
+                <!-- FX Track -->
+                <div data-kind="fx" data-track-id="fx" class="flex h-9 items-stretch gap-1.5 transition-opacity">
+                  <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
+                    <span class="font-medium text-zinc-300">FX 特效</span>
+                    <button
+                      type="button"
+                      data-track-toggle="fx"
+                      aria-label="切换特效轨可见性"
+                      aria-pressed="true"
+                      class="flex min-h-6 min-w-6 items-center justify-center rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="flex flex-1 gap-1">
+                    <span class="flex w-[56%] items-center justify-between overflow-hidden truncate rounded-lg border border-white/10 bg-[#6c63df] px-3 text-xs font-medium text-white">
+                      <span class="truncate">Vivid · 电影调色</span>
+                      <span class="ml-2 rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px]">fx</span>
+                    </span>
+                    <span class="flex w-[16%] items-center justify-center overflow-hidden truncate rounded-lg border border-white/10 bg-[#5850c6] px-2 text-xs font-medium text-white">转场·擦除</span>
+                    <span class="flex-1 rounded-lg border border-dashed border-white/[0.06] bg-white/[0.01]"></span>
+                  </div>
+                </div>
+
+                <!-- V1 Video Track -->
+                <div data-kind="video" data-track-id="video" class="flex h-11 items-stretch gap-1.5 transition-opacity">
+                  <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
+                    <span class="font-medium text-zinc-300">V1 视频</span>
+                    <button
+                      type="button"
+                      data-track-toggle="video"
+                      aria-label="切换视频轨可见性"
+                      aria-pressed="true"
+                      class="flex min-h-6 min-w-6 items-center justify-center rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="flex flex-1 gap-1">
+                    <span class="flex flex-[1.05] items-center overflow-hidden truncate rounded-lg border border-white/15 bg-[#2463b8] px-3 text-xs font-semibold text-white">片段 A.mp4 · 4K</span>
+                    <span class="flex flex-[1] items-center overflow-hidden truncate rounded-lg border border-white/15 bg-[#1f56a1] px-3 text-xs font-semibold text-white">片段 B · 0.5× 变速</span>
+                    <span class="flex flex-[0.95] items-center overflow-hidden truncate rounded-lg border border-white/15 bg-[#1b4b8c] px-3 text-xs font-semibold text-white">片段 C · 防抖</span>
+                  </div>
+                </div>
+
+                <!-- A1 Audio Track -->
+                <div data-kind="audio" data-track-id="audio" class="flex h-9 items-stretch gap-1.5 transition-opacity">
+                  <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
+                    <span class="font-medium text-zinc-300">A1 人声</span>
+                    <button
+                      type="button"
+                      data-track-toggle="audio"
+                      aria-label="切换音频轨静音"
+                      aria-pressed="true"
+                      class="flex min-h-6 min-w-6 items-center justify-center rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="flex flex-1 items-end gap-[3px] overflow-hidden rounded-lg border border-emerald-400/20 bg-[#49c57b]/15 px-3 py-1.5">
+                    {eqHeights.map((h, i) => (
+                      <span
+                        class="eq-bar w-1.5 flex-1 rounded-xs bg-[#49c57b]"
+                        style={`height:${Math.round(h * 100)}%; animation-delay:${(i % 7) * 85}ms`}
+                      ></span>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- Precision Lavender Playhead -->
+                <div id="tl-head" class="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[#a78bfa]" style="left:calc(116px + (100% - 116px) * 0.12)">
+                  <span class="absolute -top-1.5 -left-[5px] h-0 w-0 border-x-[5.5px] border-t-[7px] border-x-transparent border-t-[#a78bfa]"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities: Bento Architecture + Complete 16-Item Matrix -->
+    <section id="features" class="deferred-section border-t border-white/[0.06] bg-[#101014]">
+      <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">从粗剪到 AI 自动化，一个工具全部搞定</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#9b9ba8]">
+            完整覆盖日常剪辑、本地 AI 增强与可编程自动化接口，所有核心能力均可在文档中查到操作说明与 API 方法。
           </p>
         </div>
 
-        <!-- Right: Live Inspector -->
-        <aside class="border-t border-white/[0.08] bg-[#18181e] p-4 sm:p-5 lg:col-span-4 lg:border-t-0 lg:border-l">
-          <div class="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
-            <span class="text-xs font-semibold text-white">属性检查器</span>
-            <span class="font-mono text-[11px] text-[#a78bfa]">Inspector</span>
+        <div class="mt-10 grid gap-4 lg:grid-cols-3">
+          <!-- Panel 1: Local AI Engine -->
+          <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6 lg:col-span-2">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="flex size-8 items-center justify-center rounded-lg border border-[#a78bfa]/30 bg-[#a78bfa]/10 text-[#a78bfa]">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <rect x="9" y="9" width="6" height="6" />
+                    <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+                  </svg>
+                </span>
+                <h3 class="text-base font-semibold text-white">全本地 AI 引擎（零上传）</h3>
+              </div>
+              <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#9b9ba8]">
+                自动字幕识别、人声分离与降噪、本地文字转语音与声音克隆、人物自动抠图、绿幕色键与多层蒙版——全部在你的 CPU/GPU 上本地推理完成。
+              </p>
+            </div>
+            <div class="mt-6 grid gap-2 rounded-xl border border-white/[0.07] bg-[#0d0d10] p-3 text-xs sm:grid-cols-3">
+              <div class="rounded-lg border border-white/[0.05] bg-[#15151a] px-3 py-2">
+                <span class="font-mono text-[11px] text-[#a78bfa]">01 · 按需下载</span>
+                <p class="mt-0.5 text-zinc-300">设置页下载一次模型</p>
+              </div>
+              <div class="rounded-lg border border-white/[0.05] bg-[#15151a] px-3 py-2">
+                <span class="font-mono text-[11px] text-[#49c57b]">02 · 本机推理</span>
+                <p class="mt-0.5 text-zinc-300">素材永不离开硬盘</p>
+              </div>
+              <div class="rounded-lg border border-white/[0.05] bg-[#15151a] px-3 py-2">
+                <span class="font-mono text-[11px] text-[#6aa6f8]">03 · 完全离线</span>
+                <p class="mt-0.5 text-zinc-300">无网络环境下照常工作</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel 2: Precision Timeline & Curves -->
+          <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="flex size-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                  </svg>
+                </span>
+                <h3 class="text-base font-semibold text-white">逐帧剪辑与关键帧曲线</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
+                分割、裁剪、波纹、合并、多轨多时间线与字幕配对；位置、缩放、旋转、透明度、音量与特效参数全部支持曲线打帧与手绘变速曲线。
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs text-[#9b9ba8]">
+              <span>预览与导出逐帧一致</span>
+              <span class="font-mono text-zinc-300">Bezier · Speed</span>
+            </div>
+          </article>
+
+          <!-- Panel 3: Effects, Transitions & Titles -->
+          <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="flex size-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z" />
+                  </svg>
+                </span>
+                <h3 class="text-base font-semibold text-white">100+ 特效与多语言标题</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
+                电影感、复古、震动冲击等 100+ 滤镜与 25 种音效实时预览；转场本身即片段可移动裁剪。支持中文等 27 种语言标题预设、渐变形状与彩色 Emoji。
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs text-[#9b9ba8]">
+              <span>入场 / 出场 / 循环动画</span>
+              <span class="font-mono text-zinc-300">100+ FX</span>
+            </div>
+          </article>
+
+          <!-- Panel 4: 4K 60 Export & Restoration -->
+          <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="flex size-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                </span>
+                <h3 class="text-base font-semibold text-white">4K 60 导出与画质修复</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
+                调用本机硬件编码器导出 H.264 / HEVC / AV1（最高 4K 60 · 10-bit）；代理让 4K 素材流畅拖拽，内置最高 2K 画质增强与手持防抖。
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs text-[#9b9ba8]">
+              <span>原生硬件加速编码</span>
+              <span class="font-mono text-zinc-300">4K 60 · 10-bit</span>
+            </div>
+          </article>
+
+          <!-- Panel 5: Built for AI Agents & Automation -->
+          <article class="flex flex-col justify-between rounded-2xl border border-[#a78bfa]/25 bg-[#15151a] p-6">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="flex size-8 items-center justify-center rounded-lg border border-[#a78bfa]/30 bg-[#a78bfa]/10 text-[#a78bfa]">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" y1="19" x2="20" y2="19" />
+                  </svg>
+                </span>
+                <h3 class="text-base font-semibold text-white">原生 MCP 与可编程 API</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
+                内置 MCP 服务器与 JSON-RPC / gRPC 接口，同一套方法与类型契约，Claude 等智能体和脚本都能直接建项目、剪辑与导出。
+              </p>
+              <pre class="mt-3 overflow-x-auto rounded-lg border border-white/[0.08] bg-[#0d0d10] px-3 py-2 font-mono text-xs text-zinc-200"><code>concat --mcp</code></pre>
+            </div>
+            <div class="mt-4 flex items-center gap-4 border-t border-white/[0.06] pt-3 text-xs">
+              <a href="/docs/transports/mcp" class="font-medium text-[#a78bfa] hover:underline">查看 MCP 接入</a>
+              <a href="/docs/api/recipes" class="font-medium text-zinc-300 hover:text-white hover:underline">9 个实战配方</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact 16-Highlight Index Matrix -->
+        <div class="mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141418]">
+          <div class="border-b border-white/[0.07] px-5 py-3 text-xs font-medium text-[#9b9ba8]">
+            官方全部 16 项核心能力清单
           </div>
-          <dl class="mt-3 space-y-2.5 text-xs">
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-[#9b9ba8]">当前片段</dt>
-              <dd id="tl-insp-clip" class="rounded bg-[#0d0d10] px-2 py-0.5 font-mono text-zinc-200">片段 A.mp4</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-[#9b9ba8]">时间码</dt>
-              <dd id="tl-insp-tc" class="font-mono tabular-nums text-zinc-200">00:00:01:02</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-[#9b9ba8]">播放速度</dt>
-              <dd id="tl-insp-speed" class="font-mono text-zinc-200">1.00×</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-[#9b9ba8]">特效滤镜</dt>
-              <dd id="tl-insp-fx" class="font-mono text-[#c4b5fd]">Vivid · 开启</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-[#9b9ba8]">字幕轨</dt>
-              <dd id="tl-insp-sub" class="font-mono text-[#f4a8c7]">显示中</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-[#9b9ba8]">人声处理</dt>
-              <dd id="tl-insp-audio" class="font-mono text-[#7ce0a3]">降噪 + 归一化</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-
-      <!-- Lower Multi-Track Timeline -->
-      <div class="px-4 py-4">
-        <div class="overflow-x-auto pb-1">
-          <div class="min-w-[600px]">
-            <!-- Time Ruler -->
-            <div class="relative ml-[116px] h-5 text-[11px] font-mono tabular-nums text-[#7c7c8a]">
-              <span class="absolute left-0">00:00</span>
-              <span class="absolute left-[33.33%] -translate-x-1/2">00:03</span>
-              <span class="absolute left-[66.67%] -translate-x-1/2">00:06</span>
-              <span class="absolute right-0">00:09</span>
-            </div>
-
-            <!-- Keyboard-accessible Range Slider -->
-            <div class="pl-[116px] py-1">
-              <input id="tl-range" type="range" min="0" max="100" value="12" class="studio-range w-full" aria-label="播放头位置" />
-            </div>
-
-            <!-- Scrubbable Tracks Container -->
-            <div id="tl-scrub-area" class="relative mt-2 cursor-ew-resize select-none space-y-2">
-              <!-- T1 Caption Track -->
-              <div data-kind="caption" data-track-id="caption" class="flex h-9 items-stretch gap-1.5 transition-opacity">
-                <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
-                  <span class="font-medium text-zinc-300">T1 字幕</span>
-                  <button
-                    type="button"
-                    data-track-toggle="caption"
-                    aria-label="切换字幕轨可见性"
-                    aria-pressed="true"
-                    class="rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  </button>
-                </div>
-                <div class="flex flex-1 gap-1">
-                  <span class="flex flex-1 items-center overflow-hidden truncate rounded-lg border border-white/10 bg-[#c95b8a] px-3 text-xs font-medium text-white">欢迎使用 Concat · 本地自动字幕</span>
-                  <span class="flex flex-1 items-center overflow-hidden truncate rounded-lg border border-white/10 bg-[#b14c78] px-3 text-xs font-medium text-white">人声已分离，清晰度增强</span>
-                </div>
+          <div class="grid divide-y divide-white/[0.06] sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
+            {highlights.map((item) => (
+              <div class="p-4">
+                <h3 class="text-sm font-medium text-white">{item.title}</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-[#9b9ba8]">{item.desc}</p>
               </div>
-
-              <!-- FX Track -->
-              <div data-kind="fx" data-track-id="fx" class="flex h-9 items-stretch gap-1.5 transition-opacity">
-                <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
-                  <span class="font-medium text-zinc-300">FX 特效</span>
-                  <button
-                    type="button"
-                    data-track-toggle="fx"
-                    aria-label="切换特效轨可见性"
-                    aria-pressed="true"
-                    class="rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  </button>
-                </div>
-                <div class="flex flex-1 gap-1">
-                  <span class="flex w-[56%] items-center justify-between overflow-hidden truncate rounded-lg border border-white/10 bg-[#6c63df] px-3 text-xs font-medium text-white">
-                    <span class="truncate">Vivid · 电影调色</span>
-                    <span class="ml-2 rounded bg-black/25 px-1.5 py-0.5 font-mono text-[10px]">fx</span>
-                  </span>
-                  <span class="flex w-[16%] items-center justify-center overflow-hidden truncate rounded-lg border border-white/10 bg-[#5850c6] px-2 text-xs font-medium text-white">转场·擦除</span>
-                  <span class="flex-1 rounded-lg border border-dashed border-white/[0.06] bg-white/[0.01]"></span>
-                </div>
-              </div>
-
-              <!-- V1 Video Track -->
-              <div data-kind="video" data-track-id="video" class="flex h-11 items-stretch gap-1.5 transition-opacity">
-                <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
-                  <span class="font-medium text-zinc-300">V1 视频</span>
-                  <button
-                    type="button"
-                    data-track-toggle="video"
-                    aria-label="切换视频轨可见性"
-                    aria-pressed="true"
-                    class="rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  </button>
-                </div>
-                <div class="flex flex-1 gap-1">
-                  <span class="flex flex-[1.05] items-center overflow-hidden truncate rounded-lg border border-white/15 bg-[#3b7dd8] px-3 text-xs font-semibold text-white">片段 A.mp4 · 4K</span>
-                  <span class="flex flex-[1] items-center overflow-hidden truncate rounded-lg border border-white/15 bg-[#2e69bd] px-3 text-xs font-semibold text-white">片段 B · 0.5× 变速</span>
-                  <span class="flex flex-[0.95] items-center overflow-hidden truncate rounded-lg border border-white/15 bg-[#285da8] px-3 text-xs font-semibold text-white">片段 C · 防抖</span>
-                </div>
-              </div>
-
-              <!-- A1 Audio Track -->
-              <div data-kind="audio" data-track-id="audio" class="flex h-9 items-stretch gap-1.5 transition-opacity">
-                <div class="flex w-[110px] shrink-0 items-center justify-between rounded-lg border border-white/[0.06] bg-[#1a1a21] px-2.5 text-xs">
-                  <span class="font-medium text-zinc-300">A1 人声</span>
-                  <button
-                    type="button"
-                    data-track-toggle="audio"
-                    aria-label="切换音频轨静音"
-                    aria-pressed="true"
-                    class="rounded p-0.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    </svg>
-                  </button>
-                </div>
-                <div class="flex flex-1 items-end gap-[3px] overflow-hidden rounded-lg border border-emerald-400/20 bg-[#49c57b]/15 px-3 py-1.5">
-                  {eqHeights.map((h, i) => (
-                    <span
-                      class="eq-bar w-1.5 flex-1 rounded-xs bg-[#49c57b]"
-                      style={`height:${Math.round(h * 100)}%; animation-delay:${(i % 7) * 85}ms`}
-                    ></span>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Precision Lavender Playhead -->
-              <div id="tl-head" class="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[#a78bfa]" style="left:calc(116px + (100% - 116px) * 0.12)">
-                <span class="absolute -top-1.5 -left-[5px] h-0 w-0 border-x-[5.5px] border-t-[7px] border-x-transparent border-t-[#a78bfa]"></span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Capabilities: Bento Architecture + Complete 16-Item Matrix -->
-  <section id="features" class="border-t border-white/[0.06] bg-[#101014]">
-    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <!-- Comparison Table -->
+    <section id="compare" class="deferred-section mx-auto w-full min-w-0 max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
-        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">从粗剪到 AI 自动化，一个工具全部搞定</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-[#9b9ba8]">
-          完整覆盖日常剪辑、本地 AI 增强与可编程自动化接口，所有核心能力均可在文档中查到操作说明与 API 方法。
-        </p>
+        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">和“免费试用”软件比一比</h2>
+        <p class="mt-2.5 text-sm text-[#9b9ba8]">很多“免费”编辑器靠水印、强制账号与订阅回本。Concat 把这些全部拿掉。</p>
       </div>
 
-      <!-- Asymmetric 5-Panel Bento -->
-      <div class="mt-10 grid gap-4 lg:grid-cols-3">
-        <!-- Panel 1: Local AI Engine (spans 2 cols) -->
-        <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6 lg:col-span-2">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span class="flex size-8 items-center justify-center rounded-lg border border-[#a78bfa]/30 bg-[#a78bfa]/10 text-[#a78bfa]">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <rect x="9" y="9" width="6" height="6" />
-                  <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
-                </svg>
-              </span>
-              <h3 class="text-base font-semibold text-white">全本地 AI 引擎（零上传）</h3>
-            </div>
-            <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#9b9ba8]">
-              自动字幕识别、人声分离与降噪、本地文字转语音与声音克隆、人物自动抠图、绿幕色键与多层蒙版——全部在你的 CPU/GPU 上本地推理完成。
-            </p>
-          </div>
-          <div class="mt-6 grid gap-2 rounded-xl border border-white/[0.07] bg-[#0d0d10] p-3 text-xs sm:grid-cols-3">
-            <div class="rounded-lg border border-white/[0.05] bg-[#15151a] px-3 py-2">
-              <span class="font-mono text-[11px] text-[#a78bfa]">01 · 按需下载</span>
-              <p class="mt-0.5 text-zinc-300">设置页下载一次模型</p>
-            </div>
-            <div class="rounded-lg border border-white/[0.05] bg-[#15151a] px-3 py-2">
-              <span class="font-mono text-[11px] text-[#49c57b]">02 · 本机推理</span>
-              <p class="mt-0.5 text-zinc-300">素材永不离开硬盘</p>
-            </div>
-            <div class="rounded-lg border border-white/[0.05] bg-[#15151a] px-3 py-2">
-              <span class="font-mono text-[11px] text-[#3b7dd8]">03 · 完全离线</span>
-              <p class="mt-0.5 text-zinc-300">无网络环境下照常工作</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Panel 2: Precision Timeline & Curves -->
-        <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span class="flex size-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="6" cy="6" r="3" />
-                  <circle cx="6" cy="18" r="3" />
-                  <line x1="20" y1="4" x2="8.12" y2="15.88" />
-                  <line x1="14.47" y1="14.48" x2="20" y2="20" />
-                  <line x1="8.12" y1="8.12" x2="12" y2="12" />
-                </svg>
-              </span>
-              <h3 class="text-base font-semibold text-white">逐帧剪辑与关键帧曲线</h3>
-            </div>
-            <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
-              分割、裁剪、波纹、合并、多轨多时间线与字幕配对；位置、缩放、旋转、透明度、音量与特效参数全部支持曲线打帧与手绘变速曲线。
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs text-[#9b9ba8]">
-            <span>预览与导出逐帧一致</span>
-            <span class="font-mono text-zinc-300">Bezier · Speed</span>
-          </div>
-        </article>
-
-        <!-- Panel 3: Effects, Transitions & Titles -->
-        <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span class="flex size-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z" />
-                </svg>
-              </span>
-              <h3 class="text-base font-semibold text-white">100+ 特效与多语言标题</h3>
-            </div>
-            <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
-              电影感、复古、震动冲击等 100+ 滤镜与 25 种音效实时预览；转场本身即片段可移动裁剪。支持中文等 27 种语言标题预设、渐变形状与彩色 Emoji。
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs text-[#9b9ba8]">
-            <span>入场 / 出场 / 循环动画</span>
-            <span class="font-mono text-zinc-300">100+ FX</span>
-          </div>
-        </article>
-
-        <!-- Panel 4: 4K 60 Export & Restoration -->
-        <article class="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#15151a] p-6">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span class="flex size-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              </span>
-              <h3 class="text-base font-semibold text-white">4K 60 导出与画质修复</h3>
-            </div>
-            <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
-              调用本机硬件编码器导出 H.264 / HEVC / AV1（最高 4K 60 · 10-bit）；代理让 4K 素材流畅拖拽，内置最高 2K 画质增强与手持防抖。
-            </p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs text-[#9b9ba8]">
-            <span>原生硬件加速编码</span>
-            <span class="font-mono text-zinc-300">4K 60 · 10-bit</span>
-          </div>
-        </article>
-
-        <!-- Panel 5: Built for AI Agents & Automation -->
-        <article class="flex flex-col justify-between rounded-2xl border border-[#a78bfa]/25 bg-[#15151a] p-6">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span class="flex size-8 items-center justify-center rounded-lg border border-[#a78bfa]/30 bg-[#a78bfa]/10 text-[#a78bfa]">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="4 17 10 11 4 5" />
-                  <line x1="12" y1="19" x2="20" y2="19" />
-                </svg>
-              </span>
-              <h3 class="text-base font-semibold text-white">原生 MCP 与可编程 API</h3>
-            </div>
-            <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">
-              内置 MCP 服务器与 JSON-RPC / gRPC 接口，同一套方法与类型契约，Claude 等智能体和脚本都能直接建项目、剪辑与导出。
-            </p>
-            <pre class="mt-3 overflow-x-auto rounded-lg border border-white/[0.08] bg-[#0d0d10] px-3 py-2 font-mono text-xs text-zinc-200"><code>concat --mcp</code></pre>
-          </div>
-          <div class="mt-4 flex items-center gap-4 border-t border-white/[0.06] pt-3 text-xs">
-            <a href="/docs/transports/mcp" class="font-medium text-[#a78bfa] hover:underline">查看 MCP 接入</a>
-            <a href="/docs/api/recipes" class="font-medium text-zinc-300 hover:text-white hover:underline">9 个实战配方</a>
-          </div>
-        </article>
+      <div class="mt-8 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#141418]">
+        <table class="w-full min-w-[560px] text-left text-sm">
+          <caption class="sr-only">Concat 与常见剪辑器功能对比</caption>
+          <thead>
+            <tr class="border-b border-white/[0.08] bg-[#18181e] text-xs font-semibold text-[#9b9ba8]">
+              <th scope="col" class="px-5 py-3.5">对比维度</th>
+              <th scope="col" class="bg-[#a78bfa]/[0.07] px-5 py-3.5 text-[#ddd6fe]">Concat</th>
+              <th scope="col" class="px-5 py-3.5">常见“免费”剪辑器</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/[0.06]">
+            {compareRows.map(([dim, concatVal, otherVal]) => (
+              <tr>
+                <th scope="row" class="px-5 py-3.5 font-medium text-white">{dim}</th>
+                <td class="bg-[#a78bfa]/[0.04] px-5 py-3.5 text-zinc-100">
+                  <span class="inline-flex items-center gap-2">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#49c57b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    {concatVal}
+                  </span>
+                </td>
+                <td class="px-5 py-3.5 text-[#9b9ba8]">{otherVal}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+    </section>
 
-      <!-- Compact 16-Highlight Index Matrix -->
-      <div class="mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141418]">
-        <div class="border-b border-white/[0.07] px-5 py-3 text-xs font-medium text-[#9b9ba8]">
-          官方全部 16 项核心能力清单
+    <!-- 4-Step Chronological Workflow -->
+    <section class="border-t border-white/[0.06] bg-[#101014]">
+      <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">四步开剪</h2>
+          <p class="mt-2.5 text-sm text-[#9b9ba8]">安装、下载模型、剪辑、导出——没有学习门槛。</p>
         </div>
-        <div class="grid divide-y divide-white/[0.06] sm:grid-cols-2 sm:divide-x lg:grid-cols-4">
-          {highlights.map((item) => (
-            <div class="p-4">
-              <h3 class="text-sm font-medium text-white">{item.title}</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[#9b9ba8]">{item.desc}</p>
-            </div>
+
+        <div class="relative mt-10">
+          <div class="pointer-events-none absolute top-7 right-12 left-12 hidden h-px bg-white/[0.08] md:block"></div>
+          <ol class="relative grid gap-4 md:grid-cols-4">
+          {[
+            ['01', '下载安装', '官网按机型自动分发，或去 GitHub Releases 挑构建。未签名构建按文档两步放行即可。'],
+            ['02', '下载本地模型', '字幕、人声分离、抠图等 AI 模型在设置里下载一次，之后完全离线可用。'],
+            ['03', '拖入素材开剪', '分割、波纹、字幕、特效、关键帧、配音都在同一时间线，预览即导出效果。'],
+            ['04', '原生编码导出', 'H.264 / HEVC / AV1 最高 4K 60，直接输出无水印成片。'],
+          ].map(([num, title, desc]) => (
+            <li class="relative rounded-2xl border border-white/[0.08] bg-[#15151a] p-5">
+              <span class="inline-flex size-7 items-center justify-center rounded-md border border-[#a78bfa]/35 bg-[#a78bfa]/10 font-mono text-xs font-semibold text-[#ddd6fe]">
+                {num}
+              </span>
+              <h3 class="mt-4 text-sm font-semibold text-white">{title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#9b9ba8]">{desc}</p>
+            </li>
           ))}
+          </ol>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Comparison Table -->
-  <section id="compare" class="mx-auto w-full min-w-0 max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-    <div class="max-w-2xl">
-      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">和“免费试用”软件比一比</h2>
-      <p class="mt-2.5 text-sm text-[#9b9ba8]">很多“免费”编辑器靠水印、强制账号与订阅回本。Concat 把这些全部拿掉。</p>
-    </div>
+    <!-- Download & Platform Matrix -->
+    <section id="download" class="deferred-section mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141418] p-6 sm:p-10">
+        <div class="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-[#a78bfa]/50 to-transparent"></div>
 
-    <div class="mt-8 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#141418]">
-      <table class="w-full min-w-[560px] text-left text-sm">
-        <thead>
-          <tr class="border-b border-white/[0.08] bg-[#18181e] text-xs font-semibold text-[#9b9ba8]">
-            <th class="px-5 py-3.5">对比维度</th>
-            <th class="bg-[#a78bfa]/[0.07] px-5 py-3.5 text-[#ddd6fe]">Concat</th>
-            <th class="px-5 py-3.5">常见“免费”剪辑器</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-white/[0.06]">
-          {compareRows.map(([dim, concatVal, otherVal]) => (
-            <tr>
-              <th class="px-5 py-3.5 font-medium text-white">{dim}</th>
-              <td class="bg-[#a78bfa]/[0.04] px-5 py-3.5 text-zinc-100">
-                <span class="inline-flex items-center gap-2">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#49c57b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="flex flex-col items-start justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-center">
+          <div class="flex items-center gap-4">
+            <img src="/images/mark-dark.png" alt="Concat" width="48" height="48" loading="lazy" decoding="async" class="size-12 rounded-xl ring-1 ring-white/10" />
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">免费下载 Concat</h2>
+                <span class="rounded border border-[#a78bfa]/35 bg-[#a78bfa]/15 px-2 py-0.5 font-mono text-xs font-medium text-[#ddd6fe]">v0.2.14</span>
+              </div>
+              <p class="mt-1.5 text-sm text-[#9b9ba8]">
+                官网自动匹配你的设备；GitHub Releases 提供全平台安装包与校验和。Beta 阶段欢迎反馈 Issue。
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <a
+              href="https://concatapp.com/"
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-xl bg-[#a78bfa] px-5 py-2.5 text-sm font-semibold text-[#0d0d10] transition hover:bg-[#b79dff]"
+            >
+              官网下载（自动匹配）
+            </a>
+            <a
+              href="https://github.com/jub0t/Concat/releases"
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-xl border border-white/[0.12] bg-[#1b1b22] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/25"
+            >
+              GitHub Releases
+            </a>
+            <a
+              href="/docs/guide/download"
+              class="rounded-xl border border-white/[0.1] px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
+            >
+              系统要求与说明
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-white">Windows</h3>
+              <span class="font-mono text-[11px] text-[#9b9ba8]">x86_64</span>
+            </div>
+            <p class="mt-1.5 text-xs text-zinc-300">Setup 安装程序与 .msi</p>
+            <p class="mt-2 text-xs leading-relaxed text-[#9696a4]">SmartScreen 拦截未签名构建时，点击「更多信息 › 仍要运行」。</p>
+          </div>
+
+          <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-white">macOS</h3>
+              <span class="font-mono text-[11px] text-[#9b9ba8]">Intel / Apple</span>
+            </div>
+            <p class="mt-1.5 text-xs text-zinc-300">通用构建 · 拖入应用程序</p>
+            <div class="mt-2.5 flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#15151a] px-2.5 py-1.5">
+              <code id="macos-quarantine-cmd" class="flex-1 truncate font-mono text-[11px] text-zinc-300">xattr -dr com.apple.quarantine /Applications/Concat.app</code>
+              <span class="copy-wrap shrink-0">
+                <button
+                  type="button"
+                  {...copyCmdAttrs}
+                  aria-label="复制 macOS 放行命令"
+                  class="copy-btn flex items-center justify-center rounded border border-white/10 bg-white/[0.05] p-1 text-zinc-200 transition hover:bg-white/10"
+                >
+                  <svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
-                  {concatVal}
-                </span>
-              </td>
-              <td class="px-5 py-3.5 text-[#9b9ba8]">{otherVal}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 4-Step Chronological Workflow -->
-  <section class="border-t border-white/[0.06] bg-[#101014]">
-    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">四步开剪</h2>
-        <p class="mt-2.5 text-sm text-[#9b9ba8]">安装、下载模型、剪辑、导出——没有学习门槛。</p>
-      </div>
-
-      <ol class="relative mt-10 grid gap-4 md:grid-cols-4">
-        <div class="pointer-events-none absolute top-7 right-12 left-12 hidden h-px bg-white/[0.08] md:block"></div>
-        {[
-          ['01', '下载安装', '官网按机型自动分发，或去 GitHub Releases 挑构建。未签名构建按文档两步放行即可。'],
-          ['02', '下载本地模型', '字幕、人声分离、抠图等 AI 模型在设置里下载一次，之后完全离线可用。'],
-          ['03', '拖入素材开剪', '分割、波纹、字幕、特效、关键帧、配音都在同一时间线，预览即导出效果。'],
-          ['04', '原生编码导出', 'H.264 / HEVC / AV1 最高 4K 60，直接输出无水印成片。'],
-        ].map(([num, title, desc]) => (
-          <li class="relative rounded-2xl border border-white/[0.08] bg-[#15151a] p-5">
-            <span class="inline-flex size-7 items-center justify-center rounded-md border border-[#a78bfa]/35 bg-[#a78bfa]/10 font-mono text-xs font-semibold text-[#ddd6fe]">
-              {num}
-            </span>
-            <h3 class="mt-4 text-sm font-semibold text-white">{title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-[#9b9ba8]">{desc}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- Download & Platform Matrix -->
-  <section id="download" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-    <div class="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141418] p-6 sm:p-10">
-      <div class="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-[#a78bfa]/50 to-transparent"></div>
-
-      <div class="flex flex-col items-start justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-center">
-        <div class="flex items-center gap-4">
-          <img src="/images/mark-dark.png" alt="Concat" class="size-12 rounded-xl ring-1 ring-white/10" />
-          <div>
-            <div class="flex items-center gap-2.5">
-              <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">免费下载 Concat</h2>
-              <span class="rounded border border-[#a78bfa]/35 bg-[#a78bfa]/15 px-2 py-0.5 font-mono text-xs font-medium text-[#ddd6fe]">v0.2.14</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
             </div>
-            <p class="mt-1.5 text-sm text-[#9b9ba8]">
-              官网自动匹配你的设备；GitHub Releases 提供全平台安装包与校验和。Beta 阶段欢迎反馈 Issue。
-            </p>
+          </div>
+
+          <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-white">Linux</h3>
+              <span class="font-mono text-[11px] text-[#9b9ba8]">x86_64 / ARM</span>
+            </div>
+            <p class="mt-1.5 text-xs text-zinc-300">.deb / .rpm / .AppImage / Arch</p>
+            <p class="mt-2 text-xs leading-relaxed text-[#9696a4]">亦可经 Flatpark 社区 Flatpak 远端安装并随版本更新。</p>
+          </div>
+
+          <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-white">Android</h3>
+              <span class="font-mono text-[11px] text-[#9b9ba8]">手机 / 平板</span>
+            </div>
+            <p class="mt-1.5 text-xs text-zinc-300">APK 安装包 · 同款时间线</p>
+            <p class="mt-2 text-xs leading-relaxed text-[#9696a4]">移动端暂不含 MCP 服务，其余剪辑与本地 AI 能力一致。</p>
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2.5">
-          <a
-            href="https://concatapp.com/"
-            target="_blank"
-            rel="noreferrer"
-            class="rounded-xl bg-[#a78bfa] px-5 py-2.5 text-sm font-semibold text-[#0d0d10] transition hover:bg-[#b79dff]"
-          >
-            官网下载（自动匹配）
-          </a>
-          <a
-            href="https://github.com/jub0t/Concat/releases"
-            target="_blank"
-            rel="noreferrer"
-            class="rounded-xl border border-white/[0.12] bg-[#1b1b22] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/25"
-          >
-            GitHub Releases
-          </a>
-          <a
-            href="/docs/guide/download"
-            class="rounded-xl border border-white/[0.1] px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.05] hover:text-white"
-          >
-            系统要求与说明
-          </a>
-        </div>
+        <p class="mt-6 text-xs text-[#9696a4]">
+          系统要求见官网 <a class="underline hover:text-zinc-200" href="https://concatapp.com/guides/system-requirements" target="_blank" rel="noreferrer">System requirements</a> · 代码签名策略见仓库 <code class="font-mono">CODE_SIGNING.md</code>
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ & Automation Callout -->
+    <section id="faq" aria-labelledby="faq-heading" class="deferred-section mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
+      <h2 id="faq-heading" class="text-2xl font-bold tracking-tight text-white sm:text-3xl">常见问题</h2>
+
+      <div class="mt-6 divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141418]">
+        {faqs.map((f) => (
+          <details class="faq-item px-5 py-4">
+            <summary class="flex cursor-pointer items-center gap-3 text-sm font-medium text-white">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chevron shrink-0 text-[#a78bfa]" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              <span>{f.q}</span>
+            </summary>
+            <p class="mt-3 pl-[27px] text-sm leading-relaxed text-[#9b9ba8]">{f.a}</p>
+          </details>
+        ))}
       </div>
 
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-white">Windows</h3>
-            <span class="font-mono text-[11px] text-[#9b9ba8]">x86_64</span>
-          </div>
-          <p class="mt-1.5 text-xs text-zinc-300">Setup 安装程序与 .msi</p>
-          <p class="mt-2 text-xs leading-relaxed text-[#7c7c8a]">SmartScreen 拦截未签名构建时，点击「更多信息 › 仍要运行」。</p>
+      <div class="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#a78bfa]/25 bg-[#15151a] p-6 sm:flex-row sm:items-center">
+        <div>
+          <h3 class="text-base font-semibold text-white">准备让智能体或脚本替你剪片？</h3>
+          <p class="mt-1 text-sm text-[#9b9ba8]">三行命令接入 MCP，或直接用 JSON-RPC 写脚本——文档内含 9 个可复制的实战配方。</p>
         </div>
-
-        <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-white">macOS</h3>
-            <span class="font-mono text-[11px] text-[#9b9ba8]">Intel / Apple</span>
-          </div>
-          <p class="mt-1.5 text-xs text-zinc-300">通用构建 · 拖入应用程序</p>
-          <div class="mt-2.5 flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#15151a] px-2.5 py-1.5">
-            <code class="flex-1 truncate font-mono text-[11px] text-zinc-300">xattr -dr com.apple.quarantine /Applications/Concat.app</code>
-            <button
-              type="button"
-              data-copy-cmd="xattr -dr com.apple.quarantine /Applications/Concat.app"
-              class="shrink-0 rounded border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[11px] text-zinc-200 transition hover:bg-white/10"
-            >
-              复制
-            </button>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-white">Linux</h3>
-            <span class="font-mono text-[11px] text-[#9b9ba8]">x86_64 / ARM</span>
-          </div>
-          <p class="mt-1.5 text-xs text-zinc-300">.deb / .rpm / .AppImage / Arch</p>
-          <p class="mt-2 text-xs leading-relaxed text-[#7c7c8a]">亦可经 Flatpark 社区 Flatpak 远端安装并随版本更新。</p>
-        </div>
-
-        <div class="rounded-xl border border-white/[0.07] bg-[#101014] p-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-white">Android</h3>
-            <span class="font-mono text-[11px] text-[#9b9ba8]">手机 / 平板</span>
-          </div>
-          <p class="mt-1.5 text-xs text-zinc-300">APK 安装包 · 同款时间线</p>
-          <p class="mt-2 text-xs leading-relaxed text-[#7c7c8a]">移动端暂不含 MCP 服务，其余剪辑与本地 AI 能力一致。</p>
+        <div class="flex shrink-0 flex-wrap gap-2">
+          <a href="/docs/transports/mcp" class="rounded-lg bg-[#a78bfa] px-4 py-2 text-xs font-semibold text-[#0d0d10] transition hover:bg-[#b79dff]">MCP 接入指南</a>
+          <a href="/docs/api/recipes" class="rounded-lg border border-white/10 bg-[#1d1d25] px-4 py-2 text-xs font-medium text-white transition hover:border-white/25">实战配方</a>
+          <a href="/docs/api/overview" class="rounded-lg border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition hover:bg-white/[0.05] hover:text-white">API 总览</a>
         </div>
       </div>
-
-      <p class="mt-6 text-xs text-[#7c7c8a]">
-        系统要求见官网 <a class="underline hover:text-zinc-300" href="https://concatapp.com/guides/system-requirements" target="_blank" rel="noreferrer">System requirements</a> · 代码签名策略见仓库 <code class="font-mono">CODE_SIGNING.md</code>
-      </p>
-    </div>
-  </section>
-
-  <!-- FAQ & Automation Callout -->
-  <section id="faq" class="mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
-    <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">常见问题</h2>
-
-    <div class="mt-6 divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141418]">
-      {faqs.map((f) => (
-        <details class="group px-5 py-4">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-white [&::-webkit-details-marker]:hidden">
-            <span>{f.q}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="shrink-0 text-[#a78bfa] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-          </summary>
-          <p class="mt-3 text-sm leading-relaxed text-[#9b9ba8]">{f.a}</p>
-        </details>
-      ))}
-    </div>
-
-    <div class="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#a78bfa]/25 bg-[#15151a] p-6 sm:flex-row sm:items-center">
-      <div>
-        <h3 class="text-base font-semibold text-white">准备让智能体或脚本替你剪片？</h3>
-        <p class="mt-1 text-sm text-[#9b9ba8]">三行命令接入 MCP，或直接用 JSON-RPC 写脚本——文档内含 9 个可复制的实战配方。</p>
-      </div>
-      <div class="flex shrink-0 flex-wrap gap-2">
-        <a href="/docs/transports/mcp" class="rounded-lg bg-[#a78bfa] px-4 py-2 text-xs font-semibold text-[#0d0d10] transition hover:bg-[#b79dff]">MCP 接入指南</a>
-        <a href="/docs/api/recipes" class="rounded-lg border border-white/10 bg-[#1d1d25] px-4 py-2 text-xs font-medium text-white transition hover:border-white/25">实战配方</a>
-        <a href="/docs/api/overview" class="rounded-lg border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition hover:bg-white/[0.05] hover:text-white">API 总览</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Minimal Studio Footer -->
   <footer class="border-t border-white/[0.08] bg-[#0b0b0e]">
-    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 text-xs text-[#7c7c8a] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 text-xs text-[#9696a4] sm:flex-row sm:items-center sm:px-6 lg:px-8">
       <div class="space-y-1.5">
         <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-white">
-          <img src="/images/mark-dark.png" alt="" class="size-6 rounded-md ring-1 ring-white/10" />
+          <img src="/images/mark-dark.png" alt="" width="24" height="24" loading="lazy" decoding="async" class="size-6 rounded-md ring-1 ring-white/10" />
           <span>Concat</span>
         </a>
         <p>
-          内容依据 <a class="underline hover:text-zinc-300" href="https://github.com/jub0t/Concat/blob/main/README.md" target="_blank" rel="noreferrer">官方 README</a> 与 <a class="underline hover:text-zinc-300" href="https://concatapp.com/docs" target="_blank" rel="noreferrer">concatapp.com/docs</a> 整理 · AGPL-3.0-or-later 开源
+          内容依据 <a class="underline hover:text-zinc-200" href="https://github.com/jub0t/Concat/blob/main/README.md" target="_blank" rel="noreferrer">官方 README</a> 与 <a class="underline hover:text-zinc-200" href="https://concatapp.com/docs" target="_blank" rel="noreferrer">concatapp.com/docs</a> 整理 · AGPL-3.0-or-later 开源
         </p>
       </div>
 
-      <nav class="flex flex-wrap gap-5 text-xs text-[#9b9ba8]" aria-label="页脚导航">
-        <a href="/docs" class="hover:text-white">文档</a>
+      <nav class="flex flex-wrap gap-5 text-xs text-[#9b9ba8]" aria-label="页脚">
+        <a href="https://concatapp.com/docs" target="_blank" rel="noreferrer" class="hover:text-white">文档</a>
         <a href="https://github.com/jub0t/Concat" target="_blank" rel="noreferrer" class="hover:text-white">GitHub</a>
         <a href="https://discord.gg/DVuPfpXfqP" target="_blank" rel="noreferrer" class="hover:text-white">Discord</a>
         <a href="https://github.com/jub0t/Concat/issues" target="_blank" rel="noreferrer" class="hover:text-white">反馈问题</a>
@@ -869,6 +930,7 @@ const eqHeights = [
       cleanup?.();
       cleanup = undefined;
 
+      const studioSection = document.getElementById('studio');
       const tlRoot = document.getElementById('tl');
       const range = document.getElementById('tl-range') as HTMLInputElement | null;
       const head = document.getElementById('tl-head');
@@ -906,6 +968,7 @@ const eqHeights = [
       };
       let activeFilter = 'all';
       let playing = false;
+      let autoPaused = false;
       let raf = 0;
       let last: number | null = null;
       let pos = 12;
@@ -915,6 +978,13 @@ const eqHeights = [
         const secs = Math.floor(totalFrames / 30);
         const frames = totalFrames % 30;
         return `00:00:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+      };
+
+      const syncSliderVars = (value: number) => {
+        range.style.setProperty('--attr-min', range.min || '0');
+        range.style.setProperty('--attr-max', range.max || '100');
+        range.style.setProperty('--control-value', String(Math.round(value)));
+        range.setAttribute('aria-valuetext', formatSmpte(value));
       };
 
       const applyTrackOpacity = () => {
@@ -934,6 +1004,7 @@ const eqHeights = [
         if (head) head.style.left = `calc(116px + (100% - 116px) * ${pos / 100})`;
         if (time) time.textContent = `${tc} / 00:00:09:00`;
         if (inspTc) inspTc.textContent = tc;
+        syncSliderVars(pos);
 
         const t = (pos / 100) * 9;
         const fxActive = !trackHidden.fx && t <= 5.2;
@@ -995,18 +1066,69 @@ const eqHeights = [
         raf = requestAnimationFrame(tick);
       };
 
+      const startPlayback = () => {
+        if (playing) return;
+        playing = true;
+        autoPaused = false;
+        if (playBtn) playBtn.textContent = '❚❚';
+        tlRoot.dataset.playing = 'true';
+        last = null;
+        raf = requestAnimationFrame(tick);
+      };
+
+      const stopPlayback = (fromVisibility = false) => {
+        if (!playing) return;
+        playing = false;
+        autoPaused = fromVisibility;
+        if (playBtn) playBtn.textContent = '▶';
+        tlRoot.dataset.playing = 'false';
+        cancelAnimationFrame(raf);
+      };
+
       playBtn?.addEventListener(
         'click',
         () => {
-          playing = !playing;
-          playBtn.textContent = playing ? '❚❚' : '▶';
-          tlRoot.dataset.playing = String(playing);
-          last = null;
-          if (playing) raf = requestAnimationFrame(tick);
-          else cancelAnimationFrame(raf);
+          if (playing) stopPlayback(false);
+          else startPlayback();
         },
         { signal },
       );
+
+      // Pause background playback when offscreen or tab hidden
+      document.addEventListener(
+        'visibilitychange',
+        () => {
+          if (document.hidden) stopPlayback(true);
+          else if (autoPaused) startPlayback();
+        },
+        { signal },
+      );
+
+      let studioObserver: IntersectionObserver | undefined;
+      if (studioSection) {
+        if ('contentVisibility' in document.documentElement.style) {
+          studioSection.addEventListener(
+            'contentvisibilityautostatechange',
+            (e) => {
+              const evt = e as Event & { skipped?: boolean };
+              if (evt.skipped) stopPlayback(true);
+              else if (autoPaused && !document.hidden) startPlayback();
+            },
+            { signal },
+          );
+        } else {
+          studioObserver = new IntersectionObserver(
+            (entries) => {
+              const entry = entries[entries.length - 1];
+              if (!entry) return;
+              if (!entry.isIntersecting) stopPlayback(true);
+              else if (autoPaused && !document.hidden) startPlayback();
+            },
+            { rootMargin: '120px' },
+          );
+          studioObserver.observe(studioSection);
+        }
+      }
 
       document.querySelectorAll<HTMLElement>('[data-tl-jump]').forEach((btn) => {
         btn.addEventListener(
@@ -1022,7 +1144,6 @@ const eqHeights = [
         { signal },
       );
 
-      // Direct click-and-drag scrubbing across the timeline area
       if (scrubArea) {
         let dragging = false;
         const seekFromPointer = (clientX: number) => {
@@ -1060,7 +1181,6 @@ const eqHeights = [
         );
       }
 
-      // Filter chips
       document.querySelectorAll<HTMLElement>('[data-tl-mode]').forEach((btn) => {
         btn.addEventListener(
           'click',
@@ -1078,7 +1198,6 @@ const eqHeights = [
         );
       });
 
-      // Track visibility / mute toggles
       document.querySelectorAll<HTMLButtonElement>('[data-track-toggle]').forEach((btn) => {
         btn.addEventListener(
           'click',
@@ -1094,68 +1213,163 @@ const eqHeights = [
         );
       });
 
-      // Mobile menu toggle
+      // Native <dialog> Swipeable Mobile Navigation Drawer
       const menuBtn = document.getElementById('tl-menu-btn');
-      const mobileNav = document.getElementById('tl-mobile-nav');
-      const closeMenu = () => {
-        if (!mobileNav || mobileNav.hidden) return;
-        mobileNav.hidden = true;
-        menuBtn?.setAttribute('aria-expanded', 'false');
-        menuBtn?.setAttribute('aria-label', '打开菜单');
-      };
+      const drawer = document.getElementById('tl-mobile-drawer') as HTMLDialogElement | null;
+      const scroller = drawer?.querySelector<HTMLElement>('.studio-drawer-scroller') || null;
+      const sheet = drawer?.querySelector<HTMLElement>('.studio-drawer-sheet') || null;
+      const drawerCloseBtn = document.getElementById('tl-drawer-close');
+      let drawerObserver: IntersectionObserver | undefined;
 
-      menuBtn?.addEventListener(
-        'click',
-        () => {
-          if (!mobileNav) return;
-          const open = mobileNav.hidden;
-          mobileNav.hidden = !open;
-          menuBtn.setAttribute('aria-expanded', String(open));
-          menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
-        },
-        { signal },
-      );
+      if (drawer && scroller && sheet) {
+        const openDrawer = async () => {
+          if (drawer.open) return;
+          drawer.showModal();
+          if (!CSS.supports('scroll-initial-target', 'nearest')) {
+            scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          }
+          scroller.scrollTo({ left: 0, behavior: 'auto' });
+        };
 
-      mobileNav?.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', closeMenu, { signal });
-      });
+        const closeDrawer = () => {
+          if (!drawer.open) return;
+          if (scroller.offsetWidth === 0) {
+            drawer.close();
+            menuBtn?.setAttribute('aria-expanded', 'false');
+            return;
+          }
+          scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+        };
 
-      document.addEventListener(
-        'keydown',
-        (e) => {
-          if (e.key === 'Escape') closeMenu();
-        },
-        { signal },
-      );
+        const visibleThreshold = 1 / Math.max(1, window.innerWidth);
+        drawerObserver = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[entries.length - 1];
+            if (!entry) return;
+            if (entry.intersectionRatio < visibleThreshold) {
+              if (drawer.open) drawer.close();
+              menuBtn?.setAttribute('aria-expanded', 'false');
+            } else if (entry.intersectionRatio === 1) {
+              menuBtn?.setAttribute('aria-expanded', 'true');
+            }
+          },
+          { root: drawer, threshold: [visibleThreshold, 1] },
+        );
+        drawerObserver.observe(sheet);
 
-      // Copy command buttons (macOS xattr)
-      document.querySelectorAll<HTMLButtonElement>('[data-copy-cmd]').forEach((btn) => {
-        btn.addEventListener(
+        if (!CSS.supports('animation-timeline: scroll()')) {
+          scroller.addEventListener(
+            'scroll',
+            () => {
+              const w = Math.max(1, sheet.offsetWidth);
+              const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / w));
+              drawer.style.setProperty('--drawer-backdrop', String(ratio));
+            },
+            { signal },
+          );
+        }
+
+        menuBtn?.addEventListener('click', openDrawer, { signal });
+        drawerCloseBtn?.addEventListener('click', closeDrawer, { signal });
+        drawer.addEventListener(
           'click',
-          async () => {
-            const cmd = btn.dataset.copyCmd || '';
-            try {
-              await navigator.clipboard.writeText(cmd);
-              const prev = btn.textContent;
-              btn.textContent = '已复制';
-              setTimeout(() => {
-                btn.textContent = prev;
-              }, 1600);
-            } catch {
-              // ignore clipboard permission errors
+          (e) => {
+            if (!sheet.contains(e.target as Node)) closeDrawer();
+          },
+          { signal },
+        );
+        drawer.addEventListener(
+          'cancel',
+          (e) => {
+            if (e.cancelable) {
+              e.preventDefault();
+              closeDrawer();
             }
           },
           { signal },
         );
-      });
+        sheet.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', closeDrawer, { signal });
+        });
+      }
+
+      // Copy button (Invoker Commands + click fallback, never registering both)
+      const copyTimers = new WeakMap<HTMLButtonElement, number>();
+      let lastCopyMessage = '';
+
+      const reportCopy = (button: HTMLButtonElement, ok: boolean) => {
+        const tip = button.nextElementSibling as HTMLElement | null;
+        window.clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? '已复制' : '复制失败';
+        if (message === lastCopyMessage) message += '\u00A0';
+        lastCopyMessage = message;
+        if (tip) tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => {
+          if (tip) tip.textContent = message;
+        });
+        copyTimers.set(
+          button,
+          window.setTimeout(() => {
+            button.removeAttribute('data-copied');
+            button.removeAttribute('data-failed');
+            if (tip) tip.textContent = '';
+          }, 2000),
+        );
+      };
+
+      const runCopy = async (button: HTMLButtonElement, target: HTMLElement) => {
+        const text =
+          target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+            ? target.value
+            : target.innerText.trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          reportCopy(button, true);
+        } catch {
+          reportCopy(button, false);
+        }
+      };
+
+      if ('CommandEvent' in window) {
+        document.addEventListener(
+          'command',
+          (event) => {
+            const cmdEvt = event as Event & { command?: string; source?: HTMLElement };
+            if (cmdEvt.command?.startsWith('--copy') && cmdEvt.source instanceof HTMLButtonElement && cmdEvt.target instanceof HTMLElement) {
+              void runCopy(cmdEvt.source, cmdEvt.target);
+            }
+          },
+          { capture: true, signal },
+        );
+      } else {
+        document.addEventListener(
+          'click',
+          (event) => {
+            if (event.defaultPrevented) return;
+            const button = (event.target as HTMLElement | null)?.closest('button[command^="--copy"]') as HTMLButtonElement | null;
+            if (!button) return;
+            const targetId = button.getAttribute('commandfor');
+            const target = targetId ? document.getElementById(targetId) : null;
+            if (target) void runCopy(button, target);
+          },
+          { signal },
+        );
+      }
 
       applyTrackOpacity();
       render();
 
       cleanup = () => {
-        playing = false;
-        tlRoot.dataset.playing = 'false';
-        cancelAnimationFrame(raf);
+        stopPlayback(false);
+        studioObserver?.disconnect();
+        drawerObserver?.disconnect();
+        if (drawer?.open) drawer.close();
         ac.abort();
       };
     }

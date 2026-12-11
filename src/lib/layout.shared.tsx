@@ -4,7 +4,7 @@ import type { DocsLayoutProps } from 'fumadocs-ui/layouts/notebook';
 function brandTitle() {
   return (
     <span className="inline-flex items-center gap-2">
-      <img src="/images/mark-dark.png" alt="" className="size-7 rounded-lg ring-1 ring-white/10" />
+      <img src="/images/mark-dark.png" alt="" width={28} height={28} className="size-7 rounded-lg ring-1 ring-white/10" />
       <span className="font-semibold tracking-tight">Concat</span>
       <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[11px] font-medium text-fd-muted-foreground">文档</span>
     </span>
