@@ -1,0 +1,30 @@
+---
+title: 故障排查
+description: 未签名打不开、模型没下、预览卡、导出忙碌等常见问题处理。
+---
+
+## 应用打不开 / 被系统拦截
+
+- **Windows SmartScreen** 拦截未签名构建：点 **更多信息 › 仍要运行**。
+- **macOS** 拒绝打开未签名构建：`xattr -dr com.apple.quarantine /Applications/Concat.app`
+- 原理见官方 `CODE_SIGNING.md`：开源构建尚未做商业代码签名，Concat 只发送你要求它发送的网络请求。
+
+## AI 功能没有反应（字幕 / 人声 / 抠图）
+
+到**设置**里下载对应模型，下载一次后完全离线运行。未下载模型时功能不可用属预期行为。
+
+## 预览卡顿但能拖动
+
+确认代理（proxy）已生成：4K 素材靠代理流畅 scrub。图形芯片出问题时预览会退回软件绘制持续工作——「能看但慢」优先检查代理与素材编码，再看驱动。
+
+## 导出提示 busy
+
+同一时刻只允许一个导出任务。等当前任务结束或 `export.cancel` 后再启动；用 `export.status` 查看进度与最近 32 个已完成任务的历史。
+
+## 工程打不开 / 被别的进程占用
+
+每个 Concat 进程会锁定它打开的工程文件夹（`concat.lock`）。窗口或智能体已打开同一工程时，另一方会拒绝并提示改用窗口自动化模式（`--mcp window`）协作。
+
+## 仍有问题
+
+Concat 目前是 Beta。请到 [GitHub Issues](https://github.com/jub0t/Concat/issues) 反馈，附系统、版本与复现步骤；加入 [Discord](https://discord.gg/DVuPfpXfqP) 可拿贡献者角色并发讨论。官方构建只来自官网与 Releases。

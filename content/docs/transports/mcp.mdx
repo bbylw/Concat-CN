@@ -1,0 +1,36 @@
+---
+title: MCP
+description: concat --mcp：工具由 API 类型自动生成，Claude 等智能体可直接剪辑。
+---
+
+Model Context Protocol over stdio，由 `concat --mcp` 启动（自 **0.2.8** 起随桌面版发布）。官方页面：[MCP Transports](https://concatapp.com/docs/transports/mcp)
+
+## 启动与接入
+
+```bash
+concat --mcp
+```
+
+把上面的命令配进智能体客户端（如 Claude Code、Cursor 等支持 MCP 的工具）的 MCP 服务器列表即可。工具由当前 API 类型自动生成，方法新增时工具自动出现，无需逐个登记。
+
+## 工具如何对应 API
+
+| MCP 工具 | API 方法 | 说明 |
+| --- | --- | --- |
+| `version` | `version` | 查看 `apiVersion` 与 `capabilities` |
+| `project_open` / `project_save` … | `project.open` / `project.save` | 工程即文件夹，先打开再编辑 |
+| `edit_apply` | `edit.apply` | 编辑命令（见 [编辑命令](/docs/api/edits)） |
+| `export_run` / `export_status` | `export.run` / `export.status` | 导出任务轮询 |
+
+载荷与错误码与 JSON-RPC 完全一致：先 `version`、导出单任务、错误按 `code` 分支。
+
+## 示例对话
+
+> 「打开 `/path/to/project`，给标题轨加一张标题卡，导出竖版 MP4 并告诉我进度。」
+
+智能体依次调用 `project.open → edit.apply(addTitle) → export.run → export.status`，与 [实战配方](/docs/api/recipes) 的脚本等价。
+
+## 注意
+
+- Android 版无 MCP（其余能力一致）。
+- 桌面版需先在设置里下载所需 AI 模型，智能体剪辑同样本地运行，不上传素材。

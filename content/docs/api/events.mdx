@@ -1,0 +1,35 @@
+---
+title: 事件与错误
+description: 任务事件模型与按 code 分支的错误处理约定。
+---
+
+## 事件
+
+长时间工作是**任务（job）**：启动回复只给任务号，进度以事件到达，终局恰好一次。
+
+| 事件 | 时机 |
+| --- | --- |
+| `export.progress` | 导出帧进度（stage / frame / total 在 params 中） |
+| `export.done` | 成功完成，含 output |
+| `export.failed` | 失败或取消，含 error；取消时 error.code 为 `cancelled` |
+| `cutout.progress` | 抠图分析进度（fetching / analysing、fraction） |
+
+- 任务号在分发器生命周期内唯一递增（j1、j2…），事件都带 `job` 与 `path`，按任务号过滤。
+- 套接字模式事件广播给所有连接方；标准输入模式进程等任务终局才退出。
+- 漏看事件没关系：`export.status` 能查当前状态或终局（保留最近 32 个完成任务）。
+
+## 错误
+
+回复形如 `{"error": {"code": "…", "message": "…"}}`。**按 `code` 分支，把 `message` 给人看**——message 是给眼睛的话，code 才是程序的契约。
+
+| code | 典型含义 | 建议动作 |
+| --- | --- | --- |
+| `notOpen` | 工程未打开 | 先 `project.open` |
+| `refused` | 命令被业务规则拒绝（如已有工程的文件夹、窗口正打开的工程在无头模式下） | 把 message 当作可读原因原样处理；什么也没改 |
+| `busy` | 已有导出在跑 | 等当前任务或先取消，不要并发 `export.run` |
+
+<Callout title="智能体守则">
+把 `refused` 的 message 当作「用大白话说明的事情已办不了、且任何东西都没变」来对待，不要猜测替代解；需要人开自动化开关时请他手动开。
+</Callout>
+
+其余错误码与完整事件载荷见官方 [Events and errors](https://concatapp.com/docs/api/events) 与 `ApiError` 类型页。

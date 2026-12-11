@@ -1,0 +1,35 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Home } from '@/components/home';
+---
+
+<Layout title="页面未找到 · Concat 中文文档">
+  <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
+  <main class="flex flex-1 items-center justify-center px-4 py-24">
+    <div class="max-w-lg text-center">
+      <p class="text-sm font-semibold tracking-widest text-[#5b9dff]">404 · 页面未找到</p>
+      <h1 class="mt-4 text-4xl font-black sm:text-5xl">这一页好像走丢了</h1>
+      <p class="mt-4 leading-relaxed text-zinc-400">
+        你访问的地址不存在，可能已被移动或更名。可以回到首页，或者直接去中文文档里搜索查找。
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="rounded-full bg-[#0568fd] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0568fd]/30 hover:bg-[#0b74ff]"
+        >
+          回到首页
+        </a>
+        <a
+          href="/docs"
+          class="rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+        >
+          去文档
+        </a>
+      </div>
+      <p class="mt-8 text-xs text-zinc-500">
+        在文档页按 <kbd class="rounded border border-white/20 bg-white/5 px-1.5 py-0.5 font-mono">Ctrl + K</kbd> 可以快速搜索全部中文文档。
+      </p>
+    </div>
+  </main>
+  </Home>
+</Layout>

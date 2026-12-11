@@ -1,0 +1,67 @@
+---
+title: 类型
+description: 回复、工程与时间线、片段、运动关键帧、蒙版抠图、标题、形状、媒体、特效、模板与错误的类型地图。
+---
+
+字段全部 camelCase。完整字段表（类型、默认值、说明、枚举值）以官方逐类型单页与 `--schema` 输出为准；本页按官方分组给出结构地图，官方索引：[Types](https://concatapp.com/docs/api/types)。
+
+## 回复（Replies）
+
+`VersionInfo`（apiVersion / concat / dirs / capabilities）· `EditorView` · `ProjectInfo` · `Started`（含 job）· `Written` · `Picture`（png base64）· `JobStatus` / `JobState` · `Done` · `SettingsView` · `Dirs`
+
+## 工程与时间线（Project & timeline）
+
+`Project`（timelines、media 等）· `Timeline`（id / name / video / clips / tracks）· `VideoSettings`（width / height / rateNum / rateDen）· `Track` · `TrackFlag` · `Background` · `Framing`
+
+```json
+{ "id": "TL1", "name": "横版主线",
+  "video": { "width": 1920, "height": 1080, "rateNum": 30, "rateDen": 1 },
+  "clips": [ /* Clip 数组 */ ] }
+```
+
+竖屏版本：新建时间线后用 `project.setVideo` 设 `{ "width": 1080, "height": 1920, "rateNum": 30, "rateDen": 1 }` 再放片段。
+
+## 片段（Clips）
+
+`Clip`（id / kind / start / duration / name / mediaId …）· `ClipKind` · `ClipPatch` · `ClipMove` · `TrimEdge` · `Crop` · `Stabilize` · `Enhanced` · `Transition` · `VoiceMix` · `VoiceKind`
+
+## 运动与关键帧（Motion & keys）
+
+`ClipMotion` · `MotionMove` · `ClipLoop` · `ClipKey` · `KeyProperty` · `KeyEase` · `SpeedPoint` · `ParamKey`（特效参数关键帧）
+
+运动位置为片段内分数（0–1）；关键帧属性覆盖位置、缩放、尺寸、旋转、透明度、音量与特效参数。
+
+## 蒙版与抠图（Masks & cutouts）
+
+`Mask` · `MaskMode` · `MaskSource` · `MaskShape` · `Cutout` · `CutoutMode` · `Subject` · `BrushTool` · `Stroke`
+
+## 标题（Text）
+
+`TextStyle` · `TextRun` · `RunStyle` · `TextAlign` · `TextCase` · `CustomFont`
+
+```json
+{ "content": "Ada Lovelace\nEngine designer", "fontSize": 0.05,
+  "align": "left", "background": "#00000099", "maxWidth": 0.5 }
+```
+
+## 形状（Shapes）
+
+`ShapeStyle` · `ShapeKind` · `ShapeGradient` · `ShapeShadow` · `StrokeAlign` · `StrokeDash` · `LineHead`
+
+## 媒体（Media）
+
+`MediaItem` · `MediaKind` · `MediaOrigin` · `NewMedia` · `AudioTrack` · `MediaSummary` · `VideoStreamInfo` · `AudioStreamInfo` · `ColorRange` · `ColorSpace`
+
+媒体池视图在 `project.media` 中；导入重复文件的空操作需按 `path` 回查 id。
+
+## 特效（Effects）
+
+`AppliedFilter` · `PackageInfo`（catalogue.list 的包）· `ParamInfo`（参数模式、默认与范围）
+
+## 模板（Templates）
+
+`TemplateInfo` · `SlotInfo`（mediaId / name / kind / seconds）· `Fill`（mediaId + file）
+
+## 错误（Errors）
+
+`ApiError`（`code` + `message`）。按 `code` 分支、向人展示 `message`；全表见[事件与错误](/docs/api/events)。

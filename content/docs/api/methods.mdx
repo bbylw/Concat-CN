@@ -1,0 +1,67 @@
+---
+title: API 方法
+description: 按 project / edit / media / catalogue / template / export / preview 分组的方法索引与关键参数。
+---
+
+方法名是 `area.verb`。所有字段 camelCase；结果裸载荷无包装。逐方法的完整参数/回复字段见官方单页（由 `--schema` 生成），本页汇总分组与要点并给出官方链接。
+
+## 启动
+
+| 方法 | 说明 |
+| --- | --- |
+| `version` | 返回 `apiVersion`、`concat` 版本、`dirs`、`capabilities`。永远第一个调。 |
+
+## 工程（Projects）
+
+| 方法 | 说明 |
+| --- | --- |
+| `project.create` | 在位置新建工程（`location` + `name`）；文件夹已有工程时拒绝 |
+| `project.open` | 打开工程文件夹（`path`），后续所有方法的前提 |
+| `project.close` | 关闭会话（`save: true` 时先保存） |
+| `project.list` | 列出已知工程 |
+| `project.get` | 返回引擎模型形态的工程 |
+| `project.document` | 返回保存时写出的确切字节形态 |
+| `project.save` | 写 `concat.json` |
+| `project.setVideo` | 设置当前时间线视频规格（宽高与帧率分子分母） |
+
+官方单页：[project.create](https://concatapp.com/docs/api/methods/project-create) · [project.open](https://concatapp.com/docs/api/methods/project-open) · [project.close](https://concatapp.com/docs/api/methods/project-close) · [project.save](https://concatapp.com/docs/api/methods/project-save) · [project.setVideo](https://concatapp.com/docs/api/methods/project-set-video)
+
+## 编辑（Editing）
+
+| 方法 | 说明 |
+| --- | --- |
+| `edit.apply` | 应用一条[编辑命令](/docs/api/edits)，记一步撤销；多条可用 `batch` 合并为一步 |
+| `edit.undo` / `edit.redo` | 沿历史走；回复的 `canUndo` / `canRedo` 表明位置，容忍的无操作不记步 |
+
+## 媒体（Media）
+
+| 方法 | 说明 |
+| --- | --- |
+| `media.probe` | 仅探测媒体文件（流信息、时长等），不改工程 |
+| `media.import` | 导入文件入工程媒体池；已在池中则为空操作，回复无 `createdId`，改从 `project.media` 按路径找 id |
+
+官方单页：[media.probe](https://concatapp.com/docs/api/methods/media-probe) · [media.import](https://concatapp.com/docs/api/methods/media-import)
+
+## 目录与模板
+
+| 方法 | 说明 |
+| --- | --- |
+| `catalogue.list` | 列特效/滤镜/音效目录（PackageInfo 含参数信息） |
+| `template.list` | 列模板及槽位（SlotInfo：mediaId、名称、类型、秒数） |
+| `template.instantiate` | 用填充物实例化模板；每个槽位必填、每个文件先探测后才新建 |
+| `template.save` | 将打开的工程存为模板 |
+
+官方单页：[catalogue.list](https://concatapp.com/docs/api/methods/catalogue-list) · [template.list](https://concatapp.com/docs/api/methods/template-list) · [template.instantiate](https://concatapp.com/docs/api/methods/template-instantiate) · [template.save](https://concatapp.com/docs/api/methods/template-save)
+
+## 导出与预览
+
+| 方法 | 说明 |
+| --- | --- |
+| `export.run` | 启动导出任务，立即返回 `job`；参数含 `output`，可选 `crf`、`preset`、`codec`（如 `h264`） |
+| `export.status` | 查任务当前/最终状态（保留最近 32 个已完成） |
+| `export.cancel` | 取消任务，最终以 `export.failed` + `cancelled` 结束 |
+| `preview.frame` | 渲染指定时间的一帧：给 `output` 写文件，或直接返回 base64 PNG（`png`） |
+
+官方单页：[export.run](https://concatapp.com/docs/api/methods/export-run) · [export.status](https://concatapp.com/docs/api/methods/export-status) · [preview.frame](https://concatapp.com/docs/api/methods/preview-frame)
+
+完整签名以 `--schema` 或官方参考为准；事件与错误码见 [事件与错误](/docs/api/events)。

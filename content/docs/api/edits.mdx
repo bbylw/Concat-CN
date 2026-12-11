@@ -1,0 +1,67 @@
+---
+title: 编辑命令
+description: edit.apply 的命令词汇：媒体、放置、移动剪切、改片段、动画关键帧、蒙版、标题、轨道时间线、模板字体与批量。
+---
+
+`edit.apply` 携带窗口原生的编辑词汇——同样的钳制、同样的拒绝。命令是 `{ "op": "…", … }` 形态；成功回复带 `createdId`（新建对象 id）、`canUndo` / `canRedo` 与最新工程视图。以下按官方分组汇总（逐命令完整字段见官方单页，链接在组后）。
+
+## 媒体（Media）
+
+`addMedia` · `removeMedia` · `updateMediaPath` · `setMediaColorRange` · `replaceClipMedia`
+
+## 放置片段（Placing clips）
+
+`addClip` · `addClipAtFirstFree` · `addClipsInSequence` · `addTextClip` · `addShapeClip` · `addLayerClip` · `addTransitionClip` · `freezeFrame`
+
+标题卡示例：
+
+```json
+{ "op": "addTextClip", "above": true, "start": 0, "duration": 3,
+  "style": { "content": "Summer 2026", "fontSize": 0.14 } }
+```
+
+## 移动与剪切（Moving and cutting）
+
+`moveClips` · `trimClip` · `splitClips` · `mergeClips` · `consolidateClips` · `removeClips`
+
+## 改片段（Changing a clip）
+
+`updateClip` · `setClipTransform` · `frameClip` · `setClipStabilize` · `setClipSpeed` · `setClipSpeedCurve` · `setClipEnhanced` · `detachAudio` · `reattachAudio` · `setClipVoice` · `setClipCutout` · `addCutoutStroke`
+
+## 动画、关键帧与速度（Motion & keys）
+
+`setClipMotion` / 循环相关 · `setClipKey` · `clearClipKey` · `clearClipKeys` · `setEffectKey` · `clearEffectKey(s)` · `setMaskKey` · `clearMaskKey(s)`
+
+## 蒙版与抠图（Masks & cutouts）
+
+片段蒙版堆叠：每层独立 `mode` 与关键帧；抠图（cutout）含主体检测与画笔描边工具。
+
+## 标题与文字（Titles）
+
+`addTextClip` · `styleTextRange` · `clearTextStyles`；样式含字体、描边、阴影、底板色、对齐、透明底 `#00000099`，尺寸为画幅比例。
+
+## 轨道（Tracks）
+
+`addTrack` · `removeTrack` · `setTrackFlag`
+
+## 时间线（Timelines）
+
+`addTimeline` · `removeTimeline` · `setTimelineBackground` · `setTimelineLinkage` · `setTimelineVideo` · `renameTimeline` · `selectTimeline` · `moveTimeline`
+
+```json
+{ "op": "addTimeline" }
+```
+
+新建时间线即成为激活时间线，随后 `project.setVideo` 与编辑都落在它上；切换回来用 `selectTimeline`。
+
+## 模板与字体（Templates & fonts）
+
+模板槽位填充、自定义字体登记等命令（`addCustomFont` 一类），细节见官方分组页。
+
+## 批量（Batch）
+
+把一组属于同一逻辑步骤的命令放进一次 `batch`，只记一步撤销——智能体与脚本应优先这样合并（`edit_apply` 同样支持）。
+
+## 官方逐条参考
+
+每条命令有自己的单页（参数、类型、默认值、说明均来自契约）：以官方 [Edits 索引](https://concatapp.com/docs/api/edits) 为准，本页为中文分组地图。时间单位为秒；关键帧位置是片段内的 0–1 分数；尺寸与偏移为画幅比例。

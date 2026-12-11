@@ -1,0 +1,18 @@
+---
+title: 导出设置
+description: H.264 / HEVC / AV1、本机编码器、最高 4K 60 与 10-bit 的导出说明。
+---
+
+- **编码器**：H.264、HEVC、AV1，使用你电脑**自带编码器**（硬件编码优先由此决定），不是云端转码。
+- **上限**：最高 **4K 60**，支持 **10-bit 色彩**。
+- **一致性**：逐帧剪辑结果与预览完全一致，所见即所得。
+- **代理不入导出**：代理只为流畅预览，导出走原始素材或正式渲染分辨率。
+
+通过 API 导出时，`export.run` 立即返回任务对象，进度以 `export.progress` 事件推送；同一时刻只允许一个导出，第二次调用会以 `busy` 被拒绝；可用 `export.status` 查询、`export.cancel` 取消（任务以 `export.failed` + `cancelled` 结尾）。
+
+```json
+{ "jsonrpc": "2.0", "id": 2, "method": "export.run",
+  "params": { "path": "/edits/Reel", "output": "/edits/reel.mp4", "crf": 18, "preset": "slow", "codec": "h264" } }
+```
+
+常见用途：短视频平台用 H.264 兼容性最好；归档用 HEVC/AV1 压缩率更高；竖屏切片用第二个 1080×1920 时间线单独导出，方法见[实战配方](/docs/api/recipes)。

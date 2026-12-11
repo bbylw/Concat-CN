@@ -1,0 +1,39 @@
+---
+title: JSON-RPC
+description: 按行 JSON-RPC 2.0：窗口设置或源码启动，默认 127.0.0.1:7420。
+---
+
+按行分隔的 JSON-RPC 2.0，一行一条请求、一行一条响应。官方页面：[JSON-RPC Transports](https://concatapp.com/docs/transports/json-rpc)
+
+## 启动
+
+- 窗口端：「设置 › 自动化」开启后连接。
+- 源码端：`concat-cli api/serve`，默认监听 `127.0.0.1:7420`。
+
+## 最小示例
+
+```python
+import json, socket
+
+s = socket.create_connection(("127.0.0.1", 7420))
+f = s.makefile("rwb", buffering=0)
+
+def call(method, **params):
+    req = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+    f.write((json.dumps(req) + "\n").encode())
+    resp = json.loads(f.readline())
+    if "error" in resp:
+        raise RuntimeError(resp["error"])
+    return resp.get("result")
+
+call("version")                       # 先看 capabilities
+call("project.open", path="/path/to/project")
+call("project.save")
+```
+
+## 要点
+
+- 响应行与请求行配对，`id` 原样回填。
+- 错误对象含 `code`：`notOpen`（未打开项目）、`refused`（被拒）、`busy`（导出占用），见 [事件与错误](/docs/api/events)。
+- 导出用 `export.run` 拿 job id，再轮询 `export.status`；同时只能跑一个。
+- 完整方法见 [API 方法](/docs/api/methods)，可抄脚本见 [实战配方](/docs/api/recipes)。

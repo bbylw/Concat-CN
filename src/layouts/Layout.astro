@@ -1,0 +1,33 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = 'Concat — 免费、开源、跨平台视频编辑器。无水印、无账号、无订阅、100% 本地运行。',
+  image = '/images/editor.png',
+} = Astro.props;
+const ogImage = image ? (Astro.site ? new URL(image, Astro.site).href : image) : undefined;
+---
+
+<html lang="zh-CN" class="dark" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <link rel="icon" type="image/png" href="/images/mark-dark.png" />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body class="flex min-h-screen flex-col bg-[#070812] text-zinc-100 antialiased">
+    <slot />
+  </body>
+</html>

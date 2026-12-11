@@ -1,0 +1,38 @@
+---
+title: 传输方式总览
+description: JSON-RPC、MCP、gRPC 三种通道对比：同一套方法、载荷与错误码。
+---
+
+Concat API 有三种传输，**同一套方法、同一套载荷、同一套错误码**。选一条最顺手的即可，配方可直接互换。
+
+官方页面：[Transports](https://concatapp.com/docs/transports)
+
+| 维度 | JSON-RPC 2.0 | MCP（stdio） | gRPC（HTTP/2） |
+| --- | --- | --- | --- |
+| 启动 | 窗口「设置 › 自动化」或源码 `concat-cli api/serve` | `concat --mcp`（0.2.8 起随桌面版） | 仅源码 `concat-cli serve --grpc` |
+| 适合 | 脚本、批量剪辑、CI | AI 智能体（Claude 等） | 服务端集成、高并发 |
+| 端口 | 默认 `127.0.0.1:7420` | 标准输入/输出 | HTTP/2 端口（见启动参数） |
+| 格式 | 按行 JSON | MCP 协议（工具自动生成） | Protobuf |
+
+## 选哪条？
+
+- **智能体自动化** → [MCP](/docs/transports/mcp)：工具由 API 类型自动生成，加新方法自动出现。
+- **脚本与流水线** → [JSON-RPC](/docs/transports/json-rpc)：一行一条消息，最简单。
+- **服务端/源码构建** → [gRPC](/docs/transports/grpc)：强类型、流式进度。
+
+## 共同约定
+
+- 先调 `version` 看 `capabilities` 再干活（见 [API 总览](/docs/api/overview)）。
+- 工程即文件夹，必须先 `project.open`。
+- 导出是任务，只有一个在跑，冲突报 `busy`。
+- 错误按 `code`（`notOpen` / `refused` / `busy`）分支，详见 [事件与错误](/docs/api/events)。
+
+## 契约
+
+用任意一条通道都与同一份 JSON Schema 对齐：
+
+```bash
+concat --schema > concat-api.schema.json
+```
+
+当前 `apiVersion` 为 `0.2`。逐项签名见官方 [Methods 索引](https://concatapp.com/docs/api/methods)。

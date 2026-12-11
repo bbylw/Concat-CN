@@ -1,0 +1,80 @@
+---
+title: 开发文档
+description: 窗口能做的每一次编辑，程序都能通过 JSON-RPC、MCP 或 gRPC 复刻一遍。本页是中文总览与导航。
+---
+
+> 本中文站依据 [官方 README](https://github.com/jub0t/Concat/blob/main/README.md) 与 [concatapp.com/docs](https://concatapp.com/docs) 整理。官方构建只来自 concatapp.com 与 GitHub Releases，Concat 永远免费、无广告、无订阅，收费或带广告的副本不是官方出品。
+
+Concat 窗口能对工程做的一切——建项目、导素材、剪辑、加字幕与特效、关键帧、看帧、导出——都能通过 API 完成，三种传输方式共用同一套方法、载荷与错误码。
+
+## 从哪里开始
+
+| 你想…… | 去哪一页 |
+| --- | --- |
+| 30 秒跑通一个例子 | 本页下方「快速开始」 |
+| 理解会话、任务、错误模型 | [API 总览](/docs/api/overview) |
+| 查某个方法的参数与回复 | [API 方法](/docs/api/methods) |
+| 做一次编辑（加片段、裁剪、标题、特效） | [编辑命令](/docs/api/edits) |
+| 看片段 / 工程 / 包的 JSON 长什么样 | [类型](/docs/api/types) |
+| 通过标准输入或套接字写脚本 | [JSON-RPC](/docs/transports/json-rpc) |
+| 用生成的客户端走 HTTP/2 | [gRPC](/docs/transports/grpc) |
+| 接入 AI 智能体（MCP） | [MCP](/docs/transports/mcp) |
+| 直接抄一份完整脚本 | [实战配方](/docs/api/recipes) |
+| 只想学着用软件剪片子 | [用户指南](/docs/guide) |
+
+## 快速开始
+
+先确认构建版本与能力列表，再建工程、导一条素材、放上时间线：
+
+```json title="一行一请求，通过 concat-cli api 或窗口自动化页发送"
+{ "jsonrpc": "2.0", "id": 1, "method": "version", "params": {} }
+{ "jsonrpc": "2.0", "id": 2, "method": "project.create", "params": { "location": "/edits", "name": "Rough cut" } }
+{ "jsonrpc": "2.0", "id": 3, "method": "media.import", "params": { "path": "/edits/Rough cut", "file": "/footage/a.mp4" } }
+{ "jsonrpc": "2.0", "id": 4, "method": "edit.apply", "params": { "path": "/edits/Rough cut", "command": { "op": "addClip", "mediaId": "m1", "trackId": "T1", "start": 0 } } }
+{ "jsonrpc": "2.0", "id": 5, "method": "project.save", "params": { "path": "/edits/Rough cut" } }
+```
+
+<Callout title="提示">
+同一套报文走套接字也通用：源码构建的 `concat-cli serve` 监听 `127.0.0.1:7420`；桌面版窗口的「设置 › 自动化」页面在编辑器打开时提供相同 API。见 [JSON-RPC](/docs/transports/json-rpc)。
+</Callout>
+
+## 三种入口
+
+| 传输方式 | 如何接入 | 状态 |
+| --- | --- | --- |
+| **JSON-RPC 2.0 按行** | 窗口自动化页；源码构建的 `concat-cli api`（标准输入）与 `concat-cli serve`（TCP / Unix 套接字） | 每个桌面版均可从窗口使用；CLI 需源码构建 |
+| **MCP（stdio）** | `concat --mcp`，应用本身即 MCP 服务器，工具由 API 类型生成 | 桌面版自 0.2.8 起内置，见 [MCP](/docs/transports/mcp) |
+| **gRPC（HTTP/2）** | `concat-cli serve --grpc`，需编译 `grpc` 特性 | 仅源码构建 |
+
+JSON-RPC 与 gRPC 携带**相同的方法、载荷与错误**：API 新增方法时三种传输方式无需改动自动贯通；MCP 工具即这些方法与编辑命令，模式由类型自动生成。
+
+## 五件必知之事
+
+1. **先调 `version`。** 其 `capabilities` 列表说明本构建实际提供什么。
+2. **工程即文件夹。** 每个方法用文件夹路径指名工程，且必须先 `project.open`。
+3. **编辑即命令。** `edit.apply` 携带窗口原生的编辑词汇——同样的钳制、同样的拒绝逻辑。
+4. **导出即任务。** `export.run` 立即返回，进度以事件推送，同一时刻只跑一个导出。
+5. **错误有代码。** 按 `code`（`notOpen`、`refused`、`busy`…）分支，把 `message` 给人看。
+
+## 代码在哪里
+
+| 部件 | 路径（官方仓库） |
+| --- | --- |
+| 契约：方法、载荷、事件、错误 | `src/crates/concat-api/src/message.rs` |
+| 执行分发器 | `src/crates/concat-api/src/lib.rs` |
+| JSON-RPC 信封 | `src/crates/concat-api/src/rpc.rs` |
+| 套接字服务器：JSON-RPC 按行、gRPC、令牌 | `src/crates/concat-server/` |
+| `concat --mcp` 背后的 MCP 服务器 | `src/crates/concat-mcp/` |
+| gRPC 服务定义 | `src/crates/concat-server/proto/concat.proto` |
+| CLI：`api`、`serve` 与引擎工具 `probe`/`render`/`preview`/`check` | `src/crates/concat-cli/src/main.rs` |
+| 编辑命令 | `src/crates/concat-project/src/commands/mod.rs` |
+
+完整源码与参与方式见 [GitHub 仓库](https://github.com/jub0t/Concat)；API 放在引擎中的位置见官方 `ARCHITECTURE.md`。
+
+## 许可证
+
+Concat 以 **AGPL-3.0-or-later** 发布。通过本 API 与它对话的程序是客户端。闭源商用条款见仓库 `LICENSING.md`。
+
+## 本页与构建的关系
+
+官方参考页由应用自身通过 `concat --schema` 导出的 JSON Schema（draft 2020-12）生成：`concat --schema > concat-api.schema.json`。本构建报告的 `apiVersion` 对应 `message.rs` 里的 `API_VERSION`，当前为 `0.2`；升版规则见 [API 总览](/docs/api/overview)。生成类型化客户端、发送前校验，或把模式文件交给智能体，都是同一份契约的用法。

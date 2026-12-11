@@ -1,22 +1,27 @@
+# Fumadocs
+
+This site is built with [Fumadocs](https://fumadocs.dev) on Astro. The APIs and conventions of Fumadocs may differ from your training data, so check its docs for the task at hand:
+
+- Writing pages: https://fumadocs.dev/docs/astro/markdown.md
+- Organizing pages and folders: https://fumadocs.dev/docs/astro/page-conventions.md
+- Customizing the UI: https://fumadocs.dev/docs/astro/guides/customize-ui.md
+- Changing the theme and colors: https://fumadocs.dev/docs/ui/theme.md
+- Upgrading Fumadocs: https://fumadocs.dev/docs/astro/upgrade.md
+- Other tasks: https://fumadocs.dev/llms.txt lists every docs page.
+
 ## Development
 
 When starting the dev server, use background mode:
 
 ```
-astro dev --background
+pnpm dev
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+The Chinese landing page and the fixes below are project-specific; preserve them when aligning with upstream templates:
 
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- `src/lib/i18n.ts`: registers simplified-Chinese UI strings (68 keys) via `uiTranslations()`.
+- `src/components/provider.tsx`: forces dark theme and passes `i18nProvider(zhTranslations)`.
+- `src/components/search.tsx`: keeps the `page.url.includes('#')` filter and the Chinese placeholder; the search index uses `language: 'multilingual'`.
+- `src/lib/shared.ts`: `appName` / `gitConfig` point at Concat (`jub0t/Concat`).
+- `src/layouts/Layout.astro`: `lang="zh-CN"`, forced `dark` class, dark body.
+- `astro.config.mjs`: `@` Vite alias and `devToolbar: { enabled: false }`.

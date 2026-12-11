@@ -1,0 +1,50 @@
+---
+title: 下载与系统要求
+description: 两个官方入口、四平台安装说明与未签名构建的放行办法。
+---
+
+## 两个入口
+
+1. **[官网](https://concatapp.com/)** 自动分发适合你机器的版本——从这里开始。
+2. **[GitHub Releases](https://github.com/jub0t/Concat/releases)** 提供每个平台的全部构建、安装包与校验和——想自己挑时用。
+
+<Callout type="warn" title="重要">
+官方构建只来自以上两处。收费或带广告的副本不是官方出品。
+</Callout>
+
+Concat 目前处于 **Beta**：能用，但有边角问题。发现问题请到 [GitHub Issues](https://github.com/jub0t/Concat/issues) 反馈。
+
+## 平台
+
+| 平台 | 状态 | 说明 |
+| --- | --- | --- |
+| Windows | ✅ | x86_64（ARM 构建暂停，见 [#326](https://github.com/jub0t/Concat/issues/326)）。Setup 与 `.msi` 两种。SmartScreen 拦截未签名构建时：**更多信息 › 仍要运行** |
+| macOS | ✅ | Intel 与 Apple 芯片。若系统拒绝打开未签名构建：`xattr -dr com.apple.quarantine /Applications/Concat.app` |
+| Linux | ✅ | x86_64 与 ARM。`.deb`、`.rpm`、`.AppImage` 与 Arch 包；亦可通过社区 Flatpak 远端 [Flatpark](https://flatpark.org/apps/app.concat.editor/) 安装（封装每个版本的 x86_64 `.deb` 并随之更新） |
+| Android | ✅ | 手机与平板 |
+
+✅ 支持 · 🚧 进行中 · 🧪 待测试
+
+系统要求与可选模型大小见官网 [System requirements](https://concatapp.com/guides/system-requirements)。为什么 Windows 构建尚未签名、Concat 会向网络发送什么（以及你没要求的什么都不会发），见仓库 `CODE_SIGNING.md`。
+
+## 安装后第一步
+
+打开 **设置**，按需下载 AI 模型（字幕 / 人声 / 抠图等）。下载一次，之后完全离线；没有账号、没有激活、没有试用倒计时。
+
+## 从源码构建（进阶）
+
+需要 Rust 1.93+（见 `src/Cargo.toml` 的 `rust-version`）、FFmpeg 7+ 开发库、cmake 与 C++ 编译器：
+
+- macOS：`brew install ffmpeg`
+- Windows：从 FFmpeg 官方下载取 BtbN 的 `win64-gpl-shared` 构建（CI 同款），解压后把 `FFMPEG_DIR` 指向它
+- Linux：用发行版 FFmpeg 7+，否则像 Windows 一样用 BtbN `shared` 构建并设置 `FFMPEG_DIR`
+
+```bash
+cd src
+cargo run -p concat          # 编辑器窗口
+cargo build --profile app -p concat   # 发行二进制（fat LTO、strip）
+cargo test                            # 测试集
+cargo fmt --check && cargo clippy --all-targets -- -D warnings   # CI 检查项
+```
+
+改动界面文案后，在仓库根目录运行 `python3 scripts/locales.py` 同步字符串清单。细节见官方 `CONTRIBUTING.md`。

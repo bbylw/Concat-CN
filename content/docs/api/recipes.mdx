@@ -1,0 +1,130 @@
+---
+title: 实战配方
+description: 九个可直接改造的 Concat API 脚本：粗剪、标题卡、统一样式、竖版、模板与检查清单。
+---
+
+九个官方配方完整中译，均经官方导出契约校验，可直接抄用改造。每个配方都先 `version` 再开项目，最后保存；导出仅一个任务在跑，冲突报 `busy`。
+
+官方逐项页：[Recipes 索引](https://concatapp.com/docs/api/recipes)
+
+> 约定：JSON-RPC 按行发送一行一条；MCP 把 `method` 名映射为工具名；gRPC 同理。字段细节见 [类型](/docs/api/types)。
+
+## 1. 从文件夹粗剪出片
+
+扫描文件夹 → 按文件名排序导入 → 拼接为一条时间线 → 导出。
+
+```text
+version                                       → 确认 apiVersion 与 capabilities
+<您的文件夹路径>                            → 由脚本扫描媒体文件并按文件名排序
+media.import  { path }                        → 逐个导入，收集 clipId
+edit.apply    insertClip × N                  → 按时间顺序插入同一轨道
+export.run    { ... }                         → 输出 MP4
+export.status                                 → 轮询直到完成
+```
+
+适合：旅行素材、活动花絮批量粗剪。
+
+## 2. 导出并看进度
+
+```text
+project.open    { path }                      → 工程即文件夹，先打开才能编辑
+export.run      { destination, format }       → 启动任务，拿到 job id
+export.status   { jobId }                     → 轮询进度与状态
+export.cancel   { jobId }                     → 需要时取消（仅取消当前任务）
+```
+
+并发规则：同时只能跑一个导出，第二个会收到 `busy` 错误。详见 [事件与错误](/docs/api/events)。
+
+## 3. 加一张标题卡
+
+```text
+project.open
+edit.apply  addTitle { text, start, duration }
+project.save
+```
+
+标题样式（字体、描边、阴影、底板）在窗口中调；API 负责落点与时长。
+
+## 4. 给全部片段统一样式
+
+遍历时间线所有片段，批量套用同一滤镜或透明度，避免逐条手工点。
+
+```text
+project.get                               → 读取 Project 文档
+for clip in timeline.clips: edit.apply(applyEffect / setOpacity, clip.id)
+project.save
+```
+
+## 5. 生成帧联系表
+
+抽取时间点帧拼成一张图，方便人工审片：
+
+```text
+preview.frame { at }                        → 取指定时间点帧
+脚本端拼接                                  → 生成联系表图片
+```
+
+## 6. 用模板建项目
+
+```text
+template.list                               → 列出模板
+template.instantiate { templateId, path }   → 在目标路径生成工程文件夹
+project.open { path }                       → 打开后继续编辑
+```
+
+## 7. 横屏改竖版
+
+同一工程新建竖版时间线，画布改 9:16，关键帧重排位置：
+
+```text
+project.get / edit.apply                    → 新建时间线并调整画布
+edit.apply  setSpeed / 位置关键帧           → 重排主体位置
+export.run                                  → 竖版导出（TikTok / Reels / Shorts）
+```
+
+官方窗口端为「多时间线」：同一工程可并存横竖两版，互不干扰。详见 [功能详解](/docs/guide/features)。
+
+## 8. 撤销、重做与保存
+
+```text
+edit.undo     → 撤销一步（与窗口 Ctrl+Z 同效）
+edit.redo     → 重做
+project.save  → 落盘（工程即文件夹，保存写回项目文件）
+```
+
+## 9. 无改动检查项目
+
+只读巡检，不保存：
+
+```text
+version
+project.open { path }
+project.get                                   → 检查时间线、轨道、片段是否为空
+project.close                                 → 不保存直接关
+```
+
+适合 CI 或批量脚本的前置健康检查。
+
+## 通用骨架
+
+```python
+import json, socket
+
+s = socket.create_connection(("127.0.0.1", 7420))
+f = s.makefile("rwb", buffering=0)
+
+def call(method, **params):
+    f.write((json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}) + "\n").encode())
+    resp = json.loads(f.readline())
+    if "error" in resp:
+        raise RuntimeError(resp["error"])
+    return resp.get("result")
+
+print(call("version"))                                  # 先确认能力
+call("project.open", path="/path/to/project")
+# ... edit.apply / export.run ...
+print(call("export.status", jobId=1))
+call("project.save")
+```
+
+下一步：[传输方式](/docs/transports) 选一条通道逐页接入。

@@ -1,0 +1,30 @@
+---
+title: gRPC
+description: 源码构建专用：concat-cli serve --grpc，强类型与流式进度。
+---
+
+仅源码构建可用，面向服务端集成。官方页面：[gRPC Transports](https://concatapp.com/docs/transports/grpc)
+
+## 启动
+
+```bash
+cd src && cargo run -p concat-cli -- serve --grpc
+```
+
+gRPC 走 HTTP/2，端口由启动参数决定。需要 Rust 1.93+、FFmpeg 7+ 开发库、cmake 与 C++ 编译器；MCP 与 JSON-RPC 则随桌面版直接可用，见 [下载与系统要求](/docs/guide/download)。
+
+## 特点
+
+- 强类型契约（Protobuf），与导出的 JSON Schema 对齐：
+
+```bash
+concat --schema > concat-api.schema.json
+```
+
+- 进度可用流式推送，适合长导出任务的服务端监控。
+- 方法、载荷、错误码与另外两条通道完全一致——同一份 [实战配方](/docs/api/recipes) 可移植。
+
+## 选择建议
+
+- 桌面脚本与智能体：用 [JSON-RPC](/docs/transports/json-rpc) 或 [MCP](/docs/transports/mcp) 更快上手。
+- 服务端流水线：gRPC 的类型安全与流式进度更合适。
