@@ -6,7 +6,7 @@ import fumadocs from '@fumadocs/astro';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  site: 'https://concatapp.com',
+  site: 'https://concat.ndjp.net',
   devToolbar: { enabled: false },
   integrations: [fumadocs({ components: './src/components/mdx.tsx' }), react()],
     vite: {
