@@ -1,4 +1,13 @@
 {
   "title": "Concat 文档",
-  "pages": ["index", "guide", "api", "transports", "faq"]
+  "pages": [
+    "index",
+    "---指南---",
+    "guide",
+    "---开发者---",
+    "api",
+    "transports",
+    "---帮助---",
+    "faq"
+  ]
 }

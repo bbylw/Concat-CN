@@ -1,4 +1,6 @@
 {
   "title": "用户指南",
+  "icon": "BookOpen",
+  "defaultOpen": true,
   "pages": ["index", "download", "getting-started", "features", "export", "troubleshooting"]
 }

@@ -3,33 +3,35 @@ import Layout from '@/layouts/Layout.astro';
 import { Home } from '@/components/home';
 ---
 
-<Layout title="页面未找到 · Concat 中文文档">
+<Layout title="页面未找到 · Concat">
   <Home client:load pathname={Astro.url.pathname} params={Astro.params}>
-  <main class="flex flex-1 items-center justify-center px-4 py-24">
-    <div class="max-w-lg text-center">
-      <p class="text-sm font-semibold tracking-widest text-[#5b9dff]">404 · 页面未找到</p>
-      <h1 class="mt-4 text-4xl font-black sm:text-5xl">这一页好像走丢了</h1>
-      <p class="mt-4 leading-relaxed text-zinc-400">
-        你访问的地址不存在，可能已被移动或更名。可以回到首页，或者直接去中文文档里搜索查找。
-      </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a
-          href="/"
-          class="rounded-full bg-[#0568fd] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0568fd]/30 hover:bg-[#0b74ff]"
-        >
-          回到首页
-        </a>
-        <a
-          href="/docs"
-          class="rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
-        >
-          去文档
-        </a>
+    <main class="flex flex-1 items-center justify-center px-4 py-24">
+      <div class="max-w-lg text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#15151a] px-3 py-1 font-mono text-xs text-[#a78bfa]">
+          ERR · 00:00:04:04
+        </span>
+        <h1 class="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">这一页好像走丢了</h1>
+        <p class="mt-4 leading-relaxed text-[#9b9ba8]">
+          你访问的地址不存在，可能已被移动或更名。可以回到首页，或者直接去文档里搜索查找。
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/"
+            class="rounded-xl bg-[#a78bfa] px-6 py-3 text-sm font-semibold text-[#0d0d10] transition hover:bg-[#b79dff]"
+          >
+            回到首页
+          </a>
+          <a
+            href="/docs"
+            class="rounded-xl border border-white/[0.12] bg-[#15151a] px-6 py-3 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-[#1d1d25]"
+          >
+            去文档
+          </a>
+        </div>
+        <p class="mt-8 text-xs text-[#7c7c8a]">
+          在文档页按 <kbd class="rounded border border-white/15 bg-[#15151a] px-1.5 py-0.5 font-mono text-zinc-300">Ctrl + K</kbd> 可以快速搜索全部文档。
+        </p>
       </div>
-      <p class="mt-8 text-xs text-zinc-500">
-        在文档页按 <kbd class="rounded border border-white/20 bg-white/5 px-1.5 py-0.5 font-mono">Ctrl + K</kbd> 可以快速搜索全部中文文档。
-      </p>
-    </div>
-  </main>
+    </main>
   </Home>
 </Layout>

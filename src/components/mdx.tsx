@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { DocsBody } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody } from 'fumadocs-ui/layouts/notebook/page';
 import { RootProvider } from 'fumadocs-ui/provider/astro';
 import { i18nProvider } from 'fumadocs-ui/i18n';
 import type { MDXComponents } from 'mdx/types';

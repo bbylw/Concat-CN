@@ -1,6 +1,6 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'Concat 中文文档';
+export const appName = 'Concat 文档';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 

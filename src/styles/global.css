@@ -4,15 +4,55 @@
 
 @theme {
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-concat: #0568fd;
-  --color-concat-violet: #7c5cff;
-  --color-concat-pink: #ff5c8a;
-  --color-concat-amber: #ffb020;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-studio-canvas: #0d0d10;
+  --color-studio-panel: #15151a;
+  --color-studio-elevated: #1d1d25;
+  --color-studio-accent: #a78bfa;
+  --color-track-caption: #c95b8a;
+  --color-track-fx: #6c63df;
+  --color-track-video: #3b7dd8;
+  --color-track-audio: #49c57b;
+}
+
+/* Unify Fumadocs dark palette with Concat desktop studio */
+.dark {
+  --color-fd-background: #0d0d10;
+  --color-fd-foreground: #f2f2f5;
+  --color-fd-card: #15151a;
+  --color-fd-card-foreground: #f4f4f6;
+  --color-fd-popover: #17171d;
+  --color-fd-popover-foreground: #e8e8ee;
+  --color-fd-muted: #1b1b22;
+  --color-fd-muted-foreground: #9b9ba8;
+  --color-fd-secondary: #1d1d25;
+  --color-fd-secondary-foreground: #f2f2f5;
+  --color-fd-border: rgba(255, 255, 255, 0.085);
+  --color-fd-accent: rgba(167, 139, 250, 0.14);
+  --color-fd-accent-foreground: #ede9fe;
+  --color-fd-primary: #a78bfa;
+  --color-fd-primary-foreground: #0d0d10;
+  --color-fd-ring: #a78bfa;
+}
+
+.dark #nd-sidebar {
+  --color-fd-background: #111116;
+  --color-fd-muted: #1b1b22;
+  --color-fd-secondary: #1e1e26;
+  --color-fd-muted-foreground: #a1a1b0;
+}
+
+.dark #nd-subnav {
+  background-color: rgba(13, 13, 16, 0.85);
+  backdrop-filter: blur(20px);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  color-scheme: dark;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
 
 html > body[data-scroll-locked] {
@@ -21,57 +61,65 @@ html > body[data-scroll-locked] {
 }
 
 ::selection {
-  background: #0568fd;
-  color: white;
+  background: rgba(167, 139, 250, 0.35);
+  color: #ffffff;
 }
 
-/* Landing helpers */
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
 }
-@keyframes marquee-x {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+
+/* Studio range scrub slider */
+input[type='range'].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
 }
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(5, 104, 253, 0.45); }
-  70% { box-shadow: 0 0 0 14px rgba(5, 104, 253, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(5, 104, 253, 0); }
+
+input[type='range'].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #a78bfa;
+  border: 2px solid #0d0d10;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.5);
+  transition: transform 120ms ease;
 }
-@keyframes playhead {
-  from { left: 4%; }
-  to { left: 96%; }
+
+input[type='range'].studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
 }
-@keyframes eq-bar {
-  0%, 100% { transform: scaleY(0.35); }
+
+input[type='range'].studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #a78bfa;
+  border: 2px solid #0d0d10;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.5);
+}
+
+/* Audio waveform bars — only animate when actively playing */
+@keyframes eq-pulse {
+  0%, 100% { transform: scaleY(0.45); }
   50% { transform: scaleY(1); }
 }
-@keyframes caption-in {
-  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
-  12% { opacity: 1; transform: translateY(0) scale(1); }
-  88% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+
+.eq-bar {
+  transform-origin: bottom;
 }
 
-.animate-float { animation: float-y 6s ease-in-out infinite; }
-.animate-marquee { animation: marquee-x 28s linear infinite; }
-.animate-pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
-.animate-playhead { animation: playhead 9s linear infinite; }
-.animate-caption { animation: caption-in 9s ease-in-out infinite; }
+#tl[data-playing='true'] .eq-bar {
+  animation: eq-pulse 0.72s ease-in-out infinite;
+}
 
-/* Reveal on scroll (progressive enhancement, works without JS for no-js fallback handled in page) */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .animate-float, .animate-marquee, .animate-playhead, .animate-caption { animation: none; }
   html { scroll-behavior: auto; }
+  #tl[data-playing='true'] .eq-bar { animation: none; }
 }

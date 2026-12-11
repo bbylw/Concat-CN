@@ -1,4 +1,6 @@
 {
   "title": "传输方式",
+  "icon": "Radio",
+  "defaultOpen": true,
   "pages": ["index", "json-rpc", "mcp", "grpc"]
 }

@@ -20,7 +20,7 @@ const { body: Content, toc } = await page.data.load();
 const pageTree = await source.serializePageTree(source.getPageTree());
 ---
 
-<Layout title={`${page.data.title} · Concat 中文文档`} description={page.data.description}>
+<Layout title={`${page.data.title} · Concat 文档`} description={page.data.description}>
   <Docs
     client:load
     transition:persist="docs"

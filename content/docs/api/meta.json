@@ -1,4 +1,6 @@
 {
   "title": "API 参考",
+  "icon": "CodeXml",
+  "defaultOpen": true,
   "pages": ["index", "overview", "methods", "edits", "types", "events", "recipes"]
 }
